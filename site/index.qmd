@@ -1,5 +1,7 @@
 ---
 title: ""
+pagetitle: "José Roberto Verçosa · Economia regional de Pernambuco"
+description: "Cadeias produtivas, emprego e território dos 185 municípios de Pernambuco, com dados públicos atualizados todo mês."
 page-layout: full
 toc: false
 include-in-header:

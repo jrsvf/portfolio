@@ -1,117 +1,117 @@
 cadeia_id;elo_ordem;elo;nucleo;salario_admissao;admissoes;desligamentos;saldo;desde;ate
-apicultura;1;Produção primária;TRUE;1569,50000000000;2;4;-2;2025-10-01;2026-09-01
-apicultura;2;Beneficiamento;TRUE;1816,27835616438;803;708;95;2025-10-01;2026-09-01
-aquicultura;1;Insumos (ração);FALSE;2097,31436445444;889;911;-22;2025-10-01;2026-09-01
-aquicultura;2;Cultivo (piscicultura e carcinicultura);TRUE;1805,14785425101;247;270;-23;2025-10-01;2026-09-01
-aquicultura;3;Pesca;TRUE;1713,01681159420;69;48;21;2025-10-01;2026-09-01
-aquicultura;4;Processamento;TRUE;1971,96074273412;929;969;-40;2025-10-01;2026-09-01
-aquicultura;5;Distribuição de pescado;FALSE;2086,94295238095;105;94;11;2025-10-01;2026-09-01
-audiovisual;1;Produção e pós-produção;TRUE;2052,44514285714;70;80;-10;2025-10-01;2026-09-01
-audiovisual;2;Distribuição e exibição;TRUE;1601,51267924528;265;209;56;2025-10-01;2026-09-01
-audiovisual;3;Televisão;TRUE;2950,37274725275;91;85;6;2025-10-01;2026-09-01
-automotivo;1;Montagem de veículos;TRUE;2522,87912997904;954;1131;-177;2025-10-01;2026-09-01
-automotivo;2;Autopeças;TRUE;2798,93913939937;2231;2357;-126;2025-10-01;2026-09-01
-automotivo;3;Comércio de veículos e peças;FALSE;1798,12845572354;9260;8247;1013;2025-10-01;2026-09-01
-avicultura;1;Insumos (ração);TRUE;2097,31436445444;889;911;-22;2025-10-01;2026-09-01
-avicultura;2;Produção de frangos e pintos;TRUE;1730,84482211275;1827;1687;140;2025-10-01;2026-09-01
-avicultura;3;Produção de ovos;TRUE;1728,49723522412;2521;2568;-47;2025-10-01;2026-09-01
-avicultura;4;Abate e processamento;TRUE;1660,17986655546;1199;1060;139;2025-10-01;2026-09-01
-avicultura;5;Distribuição;FALSE;2294,57198142415;323;256;67;2025-10-01;2026-09-01
-bebidas;1;Destilados;TRUE;2666,48283261803;233;314;-81;2025-10-01;2026-09-01
-bebidas;2;Vinhos;TRUE;1807,26500000000;268;262;6;2025-10-01;2026-09-01
-bebidas;3;Cervejas;TRUE;2693,57309248555;346;346;0;2025-10-01;2026-09-01
-bebidas;4;Águas e refrigerantes;TRUE;1860,26304308797;1114;1015;99;2025-10-01;2026-09-01
-bebidas;5;Distribuição;FALSE;2036,01454741379;1392;1394;-2;2025-10-01;2026-09-01
-bioeconomia_renovaveis;1;Energia elétrica (geração, transmissão, comércio e distribuição);TRUE;3427,22875190259;657;766;-109;2025-10-01;2026-09-01
-bioeconomia_renovaveis;2;Biocombustíveis;TRUE;1604,38858078603;2290;2374;-84;2025-10-01;2026-09-01
-bioeconomia_renovaveis;3;Produção florestal;TRUE;1807,07552631579;114;96;18;2025-10-01;2026-09-01
-bioeconomia_renovaveis;4;Resíduos e reciclagem;TRUE;1869,17413166856;881;891;-10;2025-10-01;2026-09-01
-bovinocultura;1;Insumos (ração);FALSE;2097,31436445444;889;911;-22;2025-10-01;2026-09-01
-bovinocultura;2;Pecuária de corte;TRUE;1720,18724444444;675;790;-115;2025-10-01;2026-09-01
-bovinocultura;3;Pecuária de leite;TRUE;1740,61244318182;176;196;-20;2025-10-01;2026-09-01
-bovinocultura;4;Laticínios;TRUE;1831,56116451017;541;415;126;2025-10-01;2026-09-01
-bovinocultura;5;Abate e frigoríficos;TRUE;2748,00000000000;220;177;43;2025-10-01;2026-09-01
-bovinocultura;6;Couro;TRUE;1458,81689655172;58;88;-30;2025-10-01;2026-09-01
-bovinocultura;7;Distribuição de carnes;FALSE;2803,84423447069;1143;1038;105;2025-10-01;2026-09-01
-cacau_chocolate;1;Cultivo de cacau;TRUE;;0;0;0;2025-10-01;2026-09-01
-cacau_chocolate;2;Chocolates e derivados;TRUE;1645,27588235294;17;21;-4;2025-10-01;2026-09-01
-cacau_chocolate;3;Comércio atacadista;FALSE;5740,35488721805;133;115;18;2025-10-01;2026-09-01
-cachaca;1;Aguardente de cana;TRUE;2310,91789743590;195;285;-90;2025-10-01;2026-09-01
-cachaca;2;Outros destilados;TRUE;4491,09236842105;38;29;9;2025-10-01;2026-09-01
-cafeicultura;1;Cultivo;TRUE;3874,50800000000;5;1;4;2025-10-01;2026-09-01
-cafeicultura;2;Beneficiamento e torrefação;TRUE;1679,65209150327;153;111;42;2025-10-01;2026-09-01
-cafeicultura;3;Comércio atacadista;FALSE;;0;0;0;2025-10-01;2026-09-01
-cajucultura;1;Cultivo;TRUE;1660,57000000000;6;9;-3;2025-10-01;2026-09-01
-calcados;1;Curtimento;TRUE;1458,81689655172;58;88;-30;2025-10-01;2026-09-01
-calcados;2;Calçados;TRUE;1762,71895454545;220;254;-34;2025-10-01;2026-09-01
-calcados;3;Comércio;FALSE;1396,64772517321;4330;4401;-71;2025-10-01;2026-09-01
-carcinicultura;1;Criação de camarão;TRUE;1947,07022388060;134;160;-26;2025-10-01;2026-09-01
-carcinicultura;2;Beneficiamento;TRUE;1971,96074273412;929;969;-40;2025-10-01;2026-09-01
-ceramica_vermelha;1;Tijolos, telhas e artefatos;TRUE;2641,32015531661;1674;1478;196;2025-10-01;2026-09-01
-coco;1;Cultivo;TRUE;1703,06771186441;118;129;-11;2025-10-01;2026-09-01
-construcao_civil;1;Materiais;TRUE;2335,58824913495;4335;3990;345;2025-10-01;2026-09-01
-construcao_civil;2;Edificações;TRUE;2224,30840324763;46557;37089;9468;2025-10-01;2026-09-01
-construcao_civil;3;Infraestrutura;TRUE;2774,34212124123;10409;7149;3260;2025-10-01;2026-09-01
-construcao_civil;4;Serviços especializados;TRUE;3645,22747382392;6781;6409;372;2025-10-01;2026-09-01
-construcao_civil;5;Varejo de materiais;FALSE;2474,25862676720;10610;10185;425;2025-10-01;2026-09-01
-cotonicultura;1;Cultivo;TRUE;;0;0;0;2025-10-01;2026-09-01
-cotonicultura;2;Preparação e fiação;TRUE;1617,63734426230;305;305;0;2025-10-01;2026-09-01
-economia_criativa;1;Consumo (publicidade, arquitetura, design, fotografia);TRUE;2878,39489970580;3739;3858;-119;2025-10-01;2026-09-01
-economia_criativa;2;Cultura (artes, patrimônio, música);TRUE;3103,21798136646;644;622;22;2025-10-01;2026-09-01
-economia_criativa;3;Mídias (editorial, audiovisual, rádio e TV);TRUE;2152,27683371298;878;756;122;2025-10-01;2026-09-01
-economia_criativa;4;Tecnologia (software, dados, P&D);TRUE;4248,20771383950;8324;6561;1763;2025-10-01;2026-09-01
-economia_do_mar;1;Pesca e aquicultura marinha;TRUE;1954,26558015943;1129;1177;-48;2025-10-01;2026-09-01
-economia_do_mar;2;Indústria naval;TRUE;3972,79310570627;2138;1920;218;2025-10-01;2026-09-01
-economia_do_mar;3;Transporte aquaviário;TRUE;2670,11646464646;99;87;12;2025-10-01;2026-09-01
-economia_do_mar;4;Portos e serviços portuários;TRUE;2949,07652116402;756;407;349;2025-10-01;2026-09-01
-floricultura;1;Cultivo;TRUE;1793,44546875000;64;67;-3;2025-10-01;2026-09-01
-floricultura;2;Comércio;FALSE;1887,30723350254;394;383;11;2025-10-01;2026-09-01
-fruticultura;1;Cultivo;TRUE;1688,31414314476;25331;26279;-948;2025-10-01;2026-09-01
-fruticultura;2;Pós-colheita e packing houses;TRUE;2065,14912000000;125;90;35;2025-10-01;2026-09-01
-fruticultura;3;Processamento (sucos, polpas e vinhos);TRUE;1755,45196959683;1513;1534;-21;2025-10-01;2026-09-01
-fruticultura;4;Distribuição;FALSE;1829,24207861426;1501;1393;108;2025-10-01;2026-09-01
-gesso;1;Mineração de gipsita;TRUE;1889,85005291005;189;191;-2;2025-10-01;2026-09-01
-gesso;2;Calcinação;TRUE;1746,09876606684;389;419;-30;2025-10-01;2026-09-01
-gesso;3;Pré-moldados e artefatos;TRUE;1800,78790476190;315;368;-53;2025-10-01;2026-09-01
-gesso;4;Aplicação na construção;TRUE;2011,91068883610;421;369;52;2025-10-01;2026-09-01
-higiene_limpeza;1;Sabões e detergentes;TRUE;2607,26504215852;593;534;59;2025-10-01;2026-09-01
-higiene_limpeza;2;Produtos de limpeza;TRUE;2010,63377631579;760;724;36;2025-10-01;2026-09-01
-higiene_limpeza;3;Cosméticos e higiene pessoal;TRUE;1935,14297687861;346;314;32;2025-10-01;2026-09-01
-joias;1;Fabricação;TRUE;2269,57657142857;35;11;24;2025-10-01;2026-09-01
-joias;2;Comércio atacadista;FALSE;1692,24242424242;33;34;-1;2025-10-01;2026-09-01
-logistica;1;Transporte de cargas;TRUE;2293,36442615455;15309;13471;1838;2025-10-01;2026-09-01
-logistica;2;Armazenagem e movimentação;TRUE;1910,99296276596;3760;3496;264;2025-10-01;2026-09-01
-logistica;3;Portos e agenciamento;TRUE;2307,94688109162;2052;1510;542;2025-10-01;2026-09-01
-logistica;4;Entregas;TRUE;1837,79985839514;1483;1503;-20;2025-10-01;2026-09-01
-mandiocultura;1;Cultivo;TRUE;2248,85714285714;7;3;4;2025-10-01;2026-09-01
-mandiocultura;2;Farinha e derivados;TRUE;1810,48600000000;20;27;-7;2025-10-01;2026-09-01
-moveleiro;1;Madeira;TRUE;2126,93842105263;76;50;26;2025-10-01;2026-09-01
-moveleiro;2;Fabricação de móveis e colchões;TRUE;1825,30073267327;2525;2316;209;2025-10-01;2026-09-01
-moveleiro;3;Varejo;FALSE;1766,77190379952;2474;2417;57;2025-10-01;2026-09-01
-ovinocaprinocultura;1;Caprinocultura;TRUE;1827,42857142857;7;9;-2;2025-10-01;2026-09-01
-ovinocaprinocultura;2;Ovinocultura;TRUE;1854,29875000000;16;14;2;2025-10-01;2026-09-01
-ovinocaprinocultura;3;Abate;TRUE;1701,09677419355;31;14;17;2025-10-01;2026-09-01
-petroquimica_plasticos;1;Refino;TRUE;2646,10200000000;50;46;4;2025-10-01;2026-09-01
-petroquimica_plasticos;2;Química de base (PTA, resinas, fibras);TRUE;2657,81023255814;43;135;-92;2025-10-01;2026-09-01
-petroquimica_plasticos;3;Transformação de plásticos;TRUE;2391,57802466208;4217;4151;66;2025-10-01;2026-09-01
-saude;1;Indústria farmacêutica e de equipamentos;TRUE;3466,18514612452;787;602;185;2025-10-01;2026-09-01
-saude;2;Comércio de produtos de saúde;FALSE;2166,75849487418;8584;8267;317;2025-10-01;2026-09-01
-saude;3;Hospitais e clínicas;TRUE;2105,18803971233;22109;18508;3601;2025-10-01;2026-09-01
-saude;4;Diagnóstico e outros serviços de saúde;TRUE;2324,33192608271;6142;5481;661;2025-10-01;2026-09-01
-sucroenergetico;1;Cultivo;TRUE;1800,76576492931;4739;5339;-600;2025-10-01;2026-09-01
-sucroenergetico;2;Açúcar;TRUE;1777,59035281909;14455;16590;-2135;2025-10-01;2026-09-01
-sucroenergetico;3;Etanol e biocombustíveis;TRUE;1604,38858078603;2290;2374;-84;2025-10-01;2026-09-01
-suinocultura;1;Produção primária;TRUE;2392,89473684211;19;19;0;2025-10-01;2026-09-01
-suinocultura;2;Abate e frigoríficos;TRUE;;0;0;0;2025-10-01;2026-09-01
-suinocultura;3;Produtos de carne;TRUE;1775,85767628205;624;600;24;2025-10-01;2026-09-01
-textil_confeccoes;1;Têxtil (tecelagem e artefatos);TRUE;1877,10096530920;663;707;-44;2025-10-01;2026-09-01
-textil_confeccoes;2;Lavanderias e acabamento;TRUE;1876,97500000000;128;115;13;2025-10-01;2026-09-01
-textil_confeccoes;3;Confecção e facção;TRUE;1775,68428943401;7297;7093;204;2025-10-01;2026-09-01
-textil_confeccoes;4;Comércio;FALSE;1681,55977282772;11313;11546;-233;2025-10-01;2026-09-01
-ti_software;1;Desenvolvimento de software;TRUE;5190,57836159601;4010;3098;912;2025-10-01;2026-09-01
-ti_software;2;Serviços de TI e dados;TRUE;3406,37581818182;2530;1962;568;2025-10-01;2026-09-01
-turismo;1;Hospedagem;TRUE;2011,56555148284;9003;8422;581;2025-10-01;2026-09-01
-turismo;2;Alimentação;FALSE;1866,90186715965;30292;28561;1731;2025-10-01;2026-09-01
-turismo;3;Agências e operadoras;TRUE;2114,23259903382;1035;933;102;2025-10-01;2026-09-01
-vitivinicultura;1;Cultivo de uva;TRUE;1683,30601119442;18938;20115;-1177;2025-10-01;2026-09-01
-vitivinicultura;2;Vinhos;TRUE;1807,26500000000;268;262;6;2025-10-01;2026-09-01
+apicultura;1;Produção primária;TRUE;1569,50000000000;2;4;-2;2025-11-01;2026-10-01
+apicultura;2;Beneficiamento;TRUE;1856,01454901961;765;741;24;2025-11-01;2026-10-01
+aquicultura;1;Insumos (ração);FALSE;2020,90101621622;925;917;8;2025-11-01;2026-10-01
+aquicultura;2;Cultivo (piscicultura e carcinicultura);TRUE;1864,68774590164;244;251;-7;2025-11-01;2026-10-01
+aquicultura;3;Pesca;TRUE;1751,77862068965;58;55;3;2025-11-01;2026-10-01
+aquicultura;4;Processamento;TRUE;1973,95491005291;945;950;-5;2025-11-01;2026-10-01
+aquicultura;5;Distribuição de pescado;FALSE;2095,11290909091;110;99;11;2025-11-01;2026-10-01
+audiovisual;1;Produção e pós-produção;TRUE;2100,04390625000;64;84;-20;2025-11-01;2026-10-01
+audiovisual;2;Distribuição e exibição;TRUE;1608,82976923077;260;208;52;2025-11-01;2026-10-01
+audiovisual;3;Televisão;TRUE;2970,13824175824;91;81;10;2025-11-01;2026-10-01
+automotivo;1;Montagem de veículos;TRUE;2532,22308254963;957;920;37;2025-11-01;2026-10-01
+automotivo;2;Autopeças;TRUE;2874,83193638915;2138;2385;-247;2025-11-01;2026-10-01
+automotivo;3;Comércio de veículos e peças;FALSE;1976,12118448071;9253;8351;902;2025-11-01;2026-10-01
+avicultura;1;Insumos (ração);TRUE;2020,90101621622;925;917;8;2025-11-01;2026-10-01
+avicultura;2;Produção de frangos e pintos;TRUE;1733,60910415542;1853;1701;152;2025-11-01;2026-10-01
+avicultura;3;Produção de ovos;TRUE;1715,01714621717;2551;2541;10;2025-11-01;2026-10-01
+avicultura;4;Abate e processamento;TRUE;1670,19049755302;1226;1030;196;2025-11-01;2026-10-01
+avicultura;5;Distribuição;FALSE;2316,83607028754;313;251;62;2025-11-01;2026-10-01
+bebidas;1;Destilados;TRUE;2645,27896946565;262;308;-46;2025-11-01;2026-10-01
+bebidas;2;Vinhos;TRUE;1805,91872262774;274;269;5;2025-11-01;2026-10-01
+bebidas;3;Cervejas;TRUE;2779,72569364162;346;314;32;2025-11-01;2026-10-01
+bebidas;4;Águas e refrigerantes;TRUE;1875,78045413261;1101;999;102;2025-11-01;2026-10-01
+bebidas;5;Distribuição;FALSE;2034,58451851852;1485;1386;99;2025-11-01;2026-10-01
+bioeconomia_renovaveis;1;Energia elétrica (geração, transmissão, comércio e distribuição);TRUE;3562,00235897436;585;765;-180;2025-11-01;2026-10-01
+bioeconomia_renovaveis;2;Biocombustíveis;TRUE;1631,99481814100;2227;2402;-175;2025-11-01;2026-10-01
+bioeconomia_renovaveis;3;Produção florestal;TRUE;1813,84190909091;110;93;17;2025-11-01;2026-10-01
+bioeconomia_renovaveis;4;Resíduos e reciclagem;TRUE;1874,14415628539;883;917;-34;2025-11-01;2026-10-01
+bovinocultura;1;Insumos (ração);FALSE;2020,90101621622;925;917;8;2025-11-01;2026-10-01
+bovinocultura;2;Pecuária de corte;TRUE;1746,47914653784;621;805;-184;2025-11-01;2026-10-01
+bovinocultura;3;Pecuária de leite;TRUE;1754,81853260870;184;191;-7;2025-11-01;2026-10-01
+bovinocultura;4;Laticínios;TRUE;1834,27841328413;542;393;149;2025-11-01;2026-10-01
+bovinocultura;5;Abate e frigoríficos;TRUE;2776,46827868852;244;186;58;2025-11-01;2026-10-01
+bovinocultura;6;Couro;TRUE;1415,05263157895;57;96;-39;2025-11-01;2026-10-01
+bovinocultura;7;Distribuição de carnes;FALSE;2771,76809018568;1131;1032;99;2025-11-01;2026-10-01
+cacau_chocolate;1;Cultivo de cacau;TRUE;;0;0;0;2025-11-01;2026-10-01
+cacau_chocolate;2;Chocolates e derivados;TRUE;1731,73708333333;24;21;3;2025-11-01;2026-10-01
+cacau_chocolate;3;Comércio atacadista;FALSE;5646,21401459854;137;109;28;2025-11-01;2026-10-01
+cachaca;1;Aguardente de cana;TRUE;2296,78976958525;217;281;-64;2025-11-01;2026-10-01
+cachaca;2;Outros destilados;TRUE;4325,77133333333;45;27;18;2025-11-01;2026-10-01
+cafeicultura;1;Cultivo;TRUE;3490,04250000000;8;1;7;2025-11-01;2026-10-01
+cafeicultura;2;Beneficiamento e torrefação;TRUE;1714,50938650307;163;114;49;2025-11-01;2026-10-01
+cafeicultura;3;Comércio atacadista;FALSE;;0;3;-3;2025-11-01;2026-10-01
+cajucultura;1;Cultivo;TRUE;1766,14000000000;3;11;-8;2025-11-01;2026-10-01
+calcados;1;Curtimento;TRUE;1415,05263157895;57;96;-39;2025-11-01;2026-10-01
+calcados;2;Calçados;TRUE;1671,01089795918;245;248;-3;2025-11-01;2026-10-01
+calcados;3;Comércio;FALSE;1377,56831363088;4145;4313;-168;2025-11-01;2026-10-01
+carcinicultura;1;Criação de camarão;TRUE;1983,17370370370;135;155;-20;2025-11-01;2026-10-01
+carcinicultura;2;Beneficiamento;TRUE;1973,95491005291;945;950;-5;2025-11-01;2026-10-01
+ceramica_vermelha;1;Tijolos, telhas e artefatos;TRUE;2673,56691258524;1613;1462;151;2025-11-01;2026-10-01
+coco;1;Cultivo;TRUE;1702,52243243243;111;127;-16;2025-11-01;2026-10-01
+construcao_civil;1;Materiais;TRUE;2324,38909799292;4235;4038;197;2025-11-01;2026-10-01
+construcao_civil;2;Edificações;TRUE;2229,30439166667;46800;38275;8525;2025-11-01;2026-10-01
+construcao_civil;3;Infraestrutura;TRUE;2787,09723902157;10384;7450;2934;2025-11-01;2026-10-01
+construcao_civil;4;Serviços especializados;TRUE;3657,13490627306;6775;6577;198;2025-11-01;2026-10-01
+construcao_civil;5;Varejo de materiais;FALSE;2495,54809652249;10381;10151;230;2025-11-01;2026-10-01
+cotonicultura;1;Cultivo;TRUE;;0;0;0;2025-11-01;2026-10-01
+cotonicultura;2;Preparação e fiação;TRUE;1619,79613793103;290;299;-9;2025-11-01;2026-10-01
+economia_criativa;1;Consumo (publicidade, arquitetura, design, fotografia);TRUE;2894,58046668465;3707;3864;-157;2025-11-01;2026-10-01
+economia_criativa;2;Cultura (artes, patrimônio, música);TRUE;3129,31547231270;614;615;-1;2025-11-01;2026-10-01
+economia_criativa;3;Mídias (editorial, audiovisual, rádio e TV);TRUE;2168,13691415313;862;763;99;2025-11-01;2026-10-01
+economia_criativa;4;Tecnologia (software, dados, P&D);TRUE;4397,10055682395;7884;6503;1381;2025-11-01;2026-10-01
+economia_do_mar;1;Pesca e aquicultura marinha;TRUE;1963,73898245614;1140;1159;-19;2025-11-01;2026-10-01
+economia_do_mar;2;Indústria naval;TRUE;3923,19719716168;1973;1870;103;2025-11-01;2026-10-01
+economia_do_mar;3;Transporte aquaviário;TRUE;2848,86130434783;92;82;10;2025-11-01;2026-10-01
+economia_do_mar;4;Portos e serviços portuários;TRUE;2929,36663716814;791;433;358;2025-11-01;2026-10-01
+floricultura;1;Cultivo;TRUE;1763,24349206349;63;66;-3;2025-11-01;2026-10-01
+floricultura;2;Comércio;FALSE;1890,67895442359;373;379;-6;2025-11-01;2026-10-01
+fruticultura;1;Cultivo;TRUE;1700,25531557029;24733;25763;-1030;2025-11-01;2026-10-01
+fruticultura;2;Pós-colheita e packing houses;TRUE;2044,64518796992;133;100;33;2025-11-01;2026-10-01
+fruticultura;3;Processamento (sucos, polpas e vinhos);TRUE;1766,69551034023;1499;1483;16;2025-11-01;2026-10-01
+fruticultura;4;Distribuição;FALSE;1833,73095520422;1518;1409;109;2025-11-01;2026-10-01
+gesso;1;Mineração de gipsita;TRUE;1904,07421621622;185;187;-2;2025-11-01;2026-10-01
+gesso;2;Calcinação;TRUE;1755,48536649215;382;395;-13;2025-11-01;2026-10-01
+gesso;3;Pré-moldados e artefatos;TRUE;1757,18503086420;324;366;-42;2025-11-01;2026-10-01
+gesso;4;Aplicação na construção;TRUE;2030,19962174941;423;373;50;2025-11-01;2026-10-01
+higiene_limpeza;1;Sabões e detergentes;TRUE;2631,54359932088;589;554;35;2025-11-01;2026-10-01
+higiene_limpeza;2;Produtos de limpeza;TRUE;1972,03917431193;763;742;21;2025-11-01;2026-10-01
+higiene_limpeza;3;Cosméticos e higiene pessoal;TRUE;1972,35155619597;347;311;36;2025-11-01;2026-10-01
+joias;1;Fabricação;TRUE;2286,71942857143;35;13;22;2025-11-01;2026-10-01
+joias;2;Comércio atacadista;FALSE;1704,06451612903;31;32;-1;2025-11-01;2026-10-01
+logistica;1;Transporte de cargas;TRUE;2333,49818687359;15465;13562;1903;2025-11-01;2026-10-01
+logistica;2;Armazenagem e movimentação;TRUE;1912,78947848101;3950;3577;373;2025-11-01;2026-10-01
+logistica;3;Portos e agenciamento;TRUE;2312,90437739464;2088;1552;536;2025-11-01;2026-10-01
+logistica;4;Entregas;TRUE;1849,38318850267;1496;1511;-15;2025-11-01;2026-10-01
+mandiocultura;1;Cultivo;TRUE;2248,85714285714;7;2;5;2025-11-01;2026-10-01
+mandiocultura;2;Farinha e derivados;TRUE;1825,88000000000;19;24;-5;2025-11-01;2026-10-01
+moveleiro;1;Madeira;TRUE;2164,17688311688;77;47;30;2025-11-01;2026-10-01
+moveleiro;2;Fabricação de móveis e colchões;TRUE;1843,78148571429;2450;2343;107;2025-11-01;2026-10-01
+moveleiro;3;Varejo;FALSE;1699,73048504446;2474;2428;46;2025-11-01;2026-10-01
+ovinocaprinocultura;1;Caprinocultura;TRUE;1751,85714285714;7;10;-3;2025-11-01;2026-10-01
+ovinocaprinocultura;2;Ovinocultura;TRUE;1885,89909090909;22;15;7;2025-11-01;2026-10-01
+ovinocaprinocultura;3;Abate;TRUE;1701,09677419355;31;15;16;2025-11-01;2026-10-01
+petroquimica_plasticos;1;Refino;TRUE;2678,13274509804;51;46;5;2025-11-01;2026-10-01
+petroquimica_plasticos;2;Química de base (PTA, resinas, fibras);TRUE;2504,36812500000;48;128;-80;2025-11-01;2026-10-01
+petroquimica_plasticos;3;Transformação de plásticos;TRUE;2380,23120575743;4238;4152;86;2025-11-01;2026-10-01
+saude;1;Indústria farmacêutica e de equipamentos;TRUE;3409,82385403329;781;607;174;2025-11-01;2026-10-01
+saude;2;Comércio de produtos de saúde;FALSE;2175,76545977012;8352;8137;215;2025-11-01;2026-10-01
+saude;3;Hospitais e clínicas;TRUE;2118,65538832742;21966;18211;3755;2025-11-01;2026-10-01
+saude;4;Diagnóstico e outros serviços de saúde;TRUE;2431,80395836721;6149;5474;675;2025-11-01;2026-10-01
+sucroenergetico;1;Cultivo;TRUE;1762,66289265288;4546;5241;-695;2025-11-01;2026-10-01
+sucroenergetico;2;Açúcar;TRUE;1790,84747593807;14338;16439;-2101;2025-11-01;2026-10-01
+sucroenergetico;3;Etanol e biocombustíveis;TRUE;1631,99481814100;2227;2402;-175;2025-11-01;2026-10-01
+suinocultura;1;Produção primária;TRUE;2099,53333333333;15;17;-2;2025-11-01;2026-10-01
+suinocultura;2;Abate e frigoríficos;TRUE;;0;0;0;2025-11-01;2026-10-01
+suinocultura;3;Produtos de carne;TRUE;1793,15169082126;621;609;12;2025-11-01;2026-10-01
+textil_confeccoes;1;Têxtil (tecelagem e artefatos);TRUE;1879,98656716418;670;692;-22;2025-11-01;2026-10-01
+textil_confeccoes;2;Lavanderias e acabamento;TRUE;1898,37053435115;131;118;13;2025-11-01;2026-10-01
+textil_confeccoes;3;Confecção e facção;TRUE;1788,23400163332;7347;7155;192;2025-11-01;2026-10-01
+textil_confeccoes;4;Comércio;FALSE;1729,56751949663;11284;11578;-294;2025-11-01;2026-10-01
+ti_software;1;Desenvolvimento de software;TRUE;5192,39859898722;4147;3150;997;2025-11-01;2026-10-01
+ti_software;2;Serviços de TI e dados;TRUE;3551,63321917808;2044;1836;208;2025-11-01;2026-10-01
+turismo;1;Hospedagem;TRUE;2023,89870401431;8943;8417;526;2025-11-01;2026-10-01
+turismo;2;Alimentação;FALSE;1847,43342414530;29952;28825;1127;2025-11-01;2026-10-01
+turismo;3;Agências e operadoras;TRUE;2120,28946257198;1042;947;95;2025-11-01;2026-10-01
+vitivinicultura;1;Cultivo de uva;TRUE;1695,06333729923;18491;19776;-1285;2025-11-01;2026-10-01
+vitivinicultura;2;Vinhos;TRUE;1805,91872262774;274;269;5;2025-11-01;2026-10-01

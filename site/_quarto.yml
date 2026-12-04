@@ -12,6 +12,7 @@ project:
     - "imagens/*.pdf"
     - "imagens/*.docx"
     - "imagens/*.svg"
+    - "imagens/og-portfolio.jpg"
     - "dados/*.csv"
     - "dados/*.json"
     - "dados/*.geojson"
@@ -25,6 +26,14 @@ website:
   description: "Economia regional, cadeias produtivas e dados públicos de Pernambuco"
   site-url: "https://jrsvf.github.io/portfolio"
   favicon: imagens/favicon.svg
+  # miniatura que aparece ao compartilhar o link (WhatsApp, LinkedIn, X)
+  image: imagens/og-portfolio.jpg
+  image-alt: "Mapa de Pernambuco com a cadeia produtiva dominante em cada município"
+  open-graph:
+    locale: pt_BR
+    site-name: "José Roberto Verçosa"
+  twitter-card:
+    card-style: summary_large_image
   page-navigation: true
   navbar:
     background: "#1F4E79"
