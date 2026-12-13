@@ -48,7 +48,7 @@ website:
             href: cadeias/index.qmd
           - text: "Encadeamentos (insumo-produto)"
             href: encadeamentos.qmd
-          - text: "Reforma tributária por cadeia"
+          - text: "Reforma tributária (cadeias e municípios)"
             href: reforma-tributaria.qmd
       - text: "Território"
         menu:

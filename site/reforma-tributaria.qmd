@@ -1,6 +1,6 @@
 ---
-title: "Reforma tributária por cadeia"
-description: "Como as cadeias produtivas de Pernambuco são tributadas hoje e o que muda com o IBS, a CBS e o Imposto Seletivo até 2033."
+title: "Reforma tributária: cadeias e municípios"
+description: "Como as cadeias produtivas de Pernambuco são tributadas hoje, o que muda com o IBS, a CBS e o Imposto Seletivo, e como a receita de cada município pode ser afetada durante e depois da transição."
 ---
 
 ```{r}
@@ -18,7 +18,7 @@ Na nova regra, o tratamento não depende da atividade da empresa (a CNAE), e sim
 
 ::: {.callout-note}
 ## Como ler esta página
-É uma leitura de **exposição**, não uma simulação de imposto a pagar: as alíquotas de referência ainda serão fixadas e a carga de cada empresa depende de margem, compras e regime. Também não é orientação jurídica; cada linha traz a norma para conferência. Começamos por três cadeias bem diferentes (campo, indústria e serviços) e as demais entram nas próximas atualizações.
+É uma leitura de **exposição**, não uma simulação de imposto a pagar: as alíquotas de referência ainda serão fixadas e a carga de cada empresa depende de margem, compras e regime. Também não é orientação jurídica; cada linha traz a norma para conferência. Começamos por três cadeias bem diferentes (campo, indústria e serviços) e as demais entram nas próximas atualizações. Mais abaixo, a leitura por [município](#municipios): quem tende a ganhar ou perder receita durante e depois da transição.
 :::
 
 ## O calendário da transição
@@ -54,6 +54,111 @@ Na nova regra, o tratamento não depende da atividade da empresa (a CNAE), e sim
 - **Cobrança no destino.** O imposto fica com o estado onde está o comprador. Pernambuco consome mais do que produz em vários setores e tende a ganhar arrecadação no conjunto; perde, por outro lado, o imposto das cadeias que vendem muito para outros estados.
 - **Exportadores ganham crédito.** Quem exporta deixa de acumular crédito de ICMS difícil de usar, o que favorece a fruticultura do Vale do São Francisco.
 - **Serviços sentem mais.** Serviços intensivos em mão de obra têm pouco crédito a abater e hoje pagam ISS e PIS/Cofins com alíquotas baixas; vendendo para o consumidor final, tendem a pagar mais.
+
+## Municípios: durante e depois da transição {#municipios}
+
+```{r}
+#| include: false
+pib_pop <- ler_base("pib_pop")
+rd_mun <- tryCatch(ler_base("rd"), error = function(e) NULL)
+rm_mun <- reforma_municipios(pib_pop, municipios, rd_mun)
+tem_mun <- NROW(rm_mun) > 0
+```
+
+```{=html}
+<style>
+.rf-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 1.2rem 0 .4rem; }
+.rf-card { background: #fff; border: 1px solid #E5E8EC; border-radius: 8px; padding: 12px 14px; }
+.rf-card b { display: block; font-size: 1.9rem; line-height: 1.1; color: #1E2B38; }
+.rf-card span { display: block; font-weight: 600; color: #2C3E50; }
+.rf-card small { color: #6B7280; }
+</style>
+```
+
+```{r}
+#| results: asis
+if (!tem_mun) cat('<p class="aviso">Base de receitas municipais indisponível nesta atualização.</p>\n')
+```
+
+Hoje a receita de impostos sobre consumo de um município vem de duas fontes. O **ISS**, cobrado pelo próprio município onde o prestador do serviço está. E a **cota-parte do ICMS**, os 25% do imposto estadual repassados pelo estado, repartidos sobretudo pelo valor adicionado gerado em cada município: quem tem refinaria, porto, usina ou fábrica grande recebe muito mais por habitante.
+
+Com a reforma, as duas fontes viram IBS e mudam de lógica. A parte própria do município passa a ser cobrada **onde mora quem consome**, e não onde está a empresa. A cota-parte deixa de seguir o valor adicionado e passa a ser repartida **80% pela população**, 10% por indicadores de educação, 5% por indicadores ambientais (os dois definidos em lei estadual) e 5% em partes iguais. Por isso a reforma tende a tirar dos polos de produção e dar aos municípios populosos com pouca indústria.
+
+A mudança é lenta por desenho:
+
+- **2026 a 2028:** nada muda na receita dos municípios. O IBS de 0,1% de 2026 é só teste.
+- **2029 a 2032 (durante):** ISS e ICMS caem para 90%, 80%, 70% e 60% das alíquotas, e o IBS ocupa o espaço. Desse IBS, **80% é repartido pela receita média de cada município entre 2019 e 2026**, e só 20% segue a regra nova. O efeito na receita é pequeno.
+- **2033 a 2077 (depois):** ISS e ICMS acabam. A parte repartida pela média histórica cai de 90% em 2033 até zero em 2077, perdendo cerca de 2 pontos por ano. É aqui que a mudança aparece.
+- **Rede de proteção:** de 2029 a 2077, mais 5% do IBS vai para os entes que mais perderam em relação à média histórica (art. 117 da LC 227/2026), o que amortece as perdas mais fortes.
+
+```{r}
+#| results: asis
+if (tem_mun) {
+  k <- rm_mun %>% count(classe) %>% left_join(rm_mun %>% group_by(classe) %>% summarise(pop = sum(populacao)), by = "classe")
+  pop_tot <- sum(rm_mun$populacao)
+  cards <- vapply(names(CLASSE_REFORMA_MUN), function(cl) {
+    nn <- k$n[k$classe == cl]; pp <- k$pop[k$classe == cl]
+    if (!length(nn)) { nn <- 0; pp <- 0 }
+    sprintf('<div class="rf-card" style="border-top:4px solid %s"><b>%s</b><span>%s</span><small>%s da população</small></div>',
+            CLASSE_REFORMA_MUN[cl], nn, cl, fmt_pct(pp / pop_tot, 0))
+  }, character(1))
+  cat('<div class="rf-cards">', paste(cards, collapse = ""), '</div>\n', sep = "")
+  cat('<p class="fonte">Número de municípios em cada grupo, pela comparação entre a participação de cada um na receita de hoje e a participação estimada pela regra do IBS depois da transição. Fernando de Noronha, distrito estadual, fica de fora.</p>\n')
+}
+```
+
+```{r}
+if (tem_mun) mapa_reforma_mun(malha, rm_mun)
+```
+
+```{r}
+#| results: asis
+if (tem_mun) {
+  g <- rm_mun %>% arrange(indice)
+  top <- function(x) paste(sprintf("%s (%s%s%%)", x$municipio, ifelse(x$indice >= 1, "+", ""), fmt_num((x$indice - 1) * 100, 0)), collapse = ", ")
+  cat(sprintf('<p>Os que mais tendem a perder, depois da transição, são municípios que hoje recebem muito por habitante por causa de grande indústria, porto ou usina: %s. Os que mais tendem a ganhar são os que hoje recebem pouco por habitante e têm consumo relevante dos moradores: %s.</p>\n',
+              top(head(g, 6)), top(head(arrange(g, desc(indice)), 6))))
+}
+```
+
+### Município a município
+
+```{r}
+if (tem_mun) {
+  t <- rm_mun %>% arrange(indice) %>%
+    transmute(`Município` = municipio, `RD` = if ("rd" %in% names(rm_mun)) rd else NA_character_,
+              `População` = populacao,
+              `ISS + cota do ICMS por habitante (R$)` = round(rpc_hoje),
+              `Peso do ISS` = round(100 * peso_iss),
+              `Peso da indústria no PIB (%)` = round(100 * ind),
+              `2029 (%)` = round(100 * v2029, 1), `2032 (%)` = round(100 * v2032, 1),
+              `2040 (%)` = round(100 * v2040, 1), `2050 (%)` = round(100 * v2050, 1),
+              `Depois de 2077 (%)` = round(100 * v2078, 0), `Tendência` = classe)
+  DT::datatable(t, rownames = FALSE, extensions = "Buttons",
+                options = list(pageLength = 15, order = list(list(10, "asc")), dom = "Bfrtip", buttons = c("copy", "csv", "excel"),
+                               scrollX = TRUE, language = list(url = "https://cdn.datatables.net/plug-ins/1.13.6/i18n/pt-BR.json")))
+}
+```
+
+```{r}
+#| results: asis
+if (tem_mun) {
+  ar <- attr(rm_mun, "anos_rec")
+  cat(sprintf('<p class="fonte">Colunas de ano: quanto a receita de ISS + cota do ICMS do município ficaria acima ou abaixo do que seria pela regra de hoje, mantido o mesmo bolo estadual e antes da compensação do art. 117 da LC 227/2026. Receita de hoje: média de %d a %d do ISS e da cota-parte do ICMS (receitas brutas realizadas, DCA/SICONFI), corrigida pela variação nominal do total do estado (o art. 115 da LC 227/2026 usa a variação nacional). Regra nova: %s%% pelo consumo dos moradores (valor pago via Pix por pessoas físicas residentes, Banco Central, 12 meses até outubro de 2026) e %s%% pela cota-parte nova (95%% pela população de %d e 5%% em partes iguais; a parte de educação e meio ambiente, ainda sem lei estadual, foi distribuída pela população). Os pesos repetem a divisão atual entre ISS e cota-parte no estado. Peso da indústria: valor adicionado da indústria no PIB municipal, IBGE.</p>\n',
+              ar[1], ar[2], fmt_num(100 * attr(rm_mun, "alfa"), 0), fmt_num(100 * (1 - attr(rm_mun, "alfa")), 0), max(pib_pop$ano[!is.na(pib_pop$populacao)])))
+}
+```
+
+::: {.callout-warning}
+## O que esta estimativa não capta
+- **Alíquotas.** Cada município poderá fixar alíquota de IBS acima ou abaixo da de referência; aqui todos ficam na de referência.
+- **Crescimento.** O bolo total deve mudar com a economia e com o fim da guerra fiscal; aqui só se compara a fatia de cada município.
+- **Rede de proteção.** Os 5% do art. 117 da LC 227/2026 vão para os que mais perdem e reduzem as perdas mostradas.
+- **Consumo.** O Pix das pessoas físicas é um indicador do gasto dos moradores, não o consumo tributável: inclui transferências entre pessoas e deixa de fora cartão e dinheiro.
+- **Empresas incentivadas.** Para os municípios com muita indústria, o risco maior durante a transição é outro: os incentivos de ICMS encolhem de 2029 a 2032 e acabam em 2033, e decisões de investimento podem mudar antes de qualquer efeito na receita.
+:::
+
+<p class="fonte">Normas: <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank">EC nº 132/2023</a> (art. 158, § 2º; ADCT, arts. 128, 131 e 132) e <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm" target="_blank">LC nº 227/2026</a> (arts. 109, 110, 114 a 117 e 128).</p>
 
 ## Cadeias analisadas
 

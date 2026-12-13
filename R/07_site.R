@@ -276,3 +276,79 @@ exposicao_reforma <- function(ids, cad) {
                                            count(cadeia_id, name = "incentivos"), by = "cadeia_id") %>% mutate(incentivos = coalesce(incentivos, 0L))
   out
 }
+
+# ---------------------------------------------------------------------------
+# Reforma tributária nos municípios: receita de hoje (ISS + cota-parte do ICMS)
+# contra a regra do IBS (destino do consumo e cota-parte por população), com a
+# transição de 2029 a 2077 (EC 132/2023, ADCT arts. 128 e 131; LC 227/2026,
+# arts. 109, 110, 114, 115, 117 e 128). É uma leitura de tendência, não previsão
+# de receita: as alíquotas de referência e as leis estaduais ainda não existem.
+# ---------------------------------------------------------------------------
+CLASSE_REFORMA_MUN <- c("Tende a ganhar" = "#2E7D32", "Perto do atual" = "#6B7280",
+                        "Tende a perder" = "#B7791F", "Perda forte" = "#C0392B")
+
+# parte da receita que já segue a regra nova em cada ano: m = fatia do IBS no lugar de
+# ICMS/ISS (10% a 40% de 2029 a 2032); r = parte do IBS repartida pela média histórica
+retencao_ibs <- function(ano) {
+  m <- ifelse(ano < 2029, 0, ifelse(ano <= 2032, (ano - 2028) / 10, 1))
+  r <- ifelse(ano <= 2032, 0.80, ifelse(ano == 2033, 0.90, pmax(0, 0.90 - (ano - 2033) * 0.90 / 45)))
+  r[ano > 2077] <- 0
+  list(m = m, r = r)
+}
+
+reforma_municipios <- function(pib_pop, municipios, rd = NULL,
+                               arq_rec = caminho("config", "reforma_mun_receitas.csv"),
+                               arq_pix = caminho("config", "reforma_mun_pix.csv"),
+                               anos_cenario = c(2029, 2032, 2040, 2050, 2078)) {
+  if (!file.exists(arq_rec) || !file.exists(arq_pix)) return(tibble())
+  # médias anuais de ISS e cota-parte do ICMS por município, já corrigidas até o último ano
+  # pela variação nominal do total do estado (art. 115 da LC 227/2026 usa a nacional)
+  base <- readr::read_csv(arq_rec, col_types = "cddii") %>%
+    mutate(iss = coalesce(iss, 0), cota = coalesce(cota, 0), receita = iss + cota) %>% filter(receita > 0)
+  pix <- readr::read_csv(arq_pix, col_types = "cdd")
+  pop <- pib_pop %>% filter(!is.na(populacao)) %>% filter(ano == max(ano)) %>%
+    transmute(id_municipio = as.character(id_municipio), populacao, ano_pop = ano,
+              ind = if ("va_industria" %in% names(pib_pop)) va_industria / pib else NA_real_)
+  d <- base %>% inner_join(pop, by = "id_municipio") %>% left_join(pix, by = "id_municipio") %>%
+    filter(!is.na(pix_pf))
+  alfa <- sum(d$iss) / sum(d$receita)   # peso do imposto municipal próprio no total
+  n <- nrow(d)
+  d <- d %>% mutate(
+    s_hoje = receita / sum(receita),
+    s_consumo = pix_pf / sum(pix_pf),
+    s_cota = 0.95 * populacao / sum(populacao) + 0.05 / n,   # 80% pop + 15% educ./ambiente (a definir, aqui por pop.) + 5% iguais
+    s_novo = alfa * s_consumo + (1 - alfa) * s_cota,
+    indice = s_novo / s_hoje,
+    classe = cut(indice, c(-Inf, 0.6, 0.9, 1.1, Inf), labels = c("Perda forte", "Tende a perder", "Perto do atual", "Tende a ganhar")),
+    classe = as.character(classe),
+    rpc_hoje = receita / populacao,
+    peso_iss = iss / receita)
+  for (a in anos_cenario) {
+    p <- retencao_ibs(a)
+    d[[paste0("v", a)]] <- p$m * (1 - p$r) * (d$indice - 1)   # variação da receita frente à regra de hoje
+  }
+  d <- d %>% mutate(municipio = municipios$municipio[match(id_municipio, as.character(municipios$id_municipio))])
+  if (!is.null(rd)) d <- d %>% left_join(rd %>% mutate(id_municipio = as.character(id_municipio)), by = "id_municipio")
+  attr(d, "alfa") <- alfa
+  attr(d, "anos_rec") <- c(min(base$ano_ini), max(base$ano_fim))
+  d
+}
+
+mapa_reforma_mun <- function(malha, d) {
+  m <- malha %>% mutate(id_municipio = as.character(id_municipio)) %>% left_join(d, by = "id_municipio")
+  m <- m[as.character(m$id_municipio) != "2605459", ]
+  v <- (m$indice - 1) * 100
+  pal <- leaflet::colorBin(c("#C0392B", "#E08E6D", "#F3E3D3", "#B9D9C0", "#2E7D32"), domain = v,
+                           bins = c(-Inf, -40, -10, 10, 40, Inf), na.color = "#F2F3F4")
+  rot <- sprintf("<strong>%s</strong><br/>%s<br/>Longo prazo: %s%s%% da receita de ISS + cota do ICMS<br/>Hoje: %s por habitante",
+                 m$municipio, ifelse(is.na(m$classe), "sem dados", m$classe), ifelse(v >= 0, "+", ""),
+                 fmt_num(v, 0), paste0("R$ ", fmt_num(m$rpc_hoje, 0))) %>% lapply(htmltools::HTML)
+  bb <- as.numeric(sf::st_bbox(m))
+  leaflet::leaflet(m, options = leaflet::leafletOptions(zoomSnap = 0.25)) %>%
+    leaflet::fitBounds(bb[1], bb[2], bb[3], bb[4]) %>%
+    leaflet::addPolygons(fillColor = ~pal(v), weight = 0.6, color = "white", fillOpacity = 0.9, label = rot,
+                         highlightOptions = leaflet::highlightOptions(weight = 2, color = "#2C3E50", bringToFront = TRUE)) %>%
+    leaflet::addLegend("bottomright", colors = c("#2E7D32", "#B9D9C0", "#F3E3D3", "#E08E6D", "#C0392B"),
+                       labels = c("ganha mais de 40%", "ganha 10% a 40%", "entre -10% e +10%", "perde 10% a 40%", "perde mais de 40%"),
+                       title = "Depois da transição", opacity = 0.9)
+}
