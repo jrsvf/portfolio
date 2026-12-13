@@ -228,3 +228,51 @@ tabela <- function(df, ...) {
                 options = list(dom = "Bfrtip", buttons = c("copy", "csv", "excel"), pageLength = 10,
                                language = list(url = "https://cdn.datatables.net/plug-ins/1.13.6/i18n/pt-BR.json")), ...)
 }
+
+# ---------------------------------------------------------------------------
+# Reforma tributária por cadeia (config/reforma_cadeias.csv): como cada elo é
+# tributado hoje e o que muda com IBS, CBS e Imposto Seletivo (EC 132/2023 e
+# LC 214/2025). Lista curada, conferida na lei; não é simulação de carga.
+# ---------------------------------------------------------------------------
+EFEITO_REFORMA <- c("Favorável" = "#2E7D32", "Neutro" = "#6B7280", "Atenção" = "#B7791F", "Desfavorável" = "#C0392B")
+
+ler_reforma <- function(arq = caminho("config", "reforma_cadeias.csv")) {
+  if (!file.exists(arq)) return(tibble())
+  readr::read_csv(arq, col_types = readr::cols(.default = "c"), show_col_types = FALSE) %>%
+    mutate(ordem = as.integer(ordem))
+}
+
+selo_efeito <- function(e) sprintf(
+  '<span style="background:%s;color:#fff;padding:1px 7px;border-radius:3px;font-size:.82em;white-space:nowrap">%s</span>',
+  unname(EFEITO_REFORMA[e]), htmltools::htmlEscape(e))
+
+tabela_reforma <- function(rf) {
+  tab <- rf %>% arrange(ordem) %>%
+    transmute(Elo = htmltools::htmlEscape(elo), `O quê` = htmltools::htmlEscape(produto), Hoje = htmltools::htmlEscape(hoje),
+              `Com a reforma` = htmltools::htmlEscape(com_reforma), Efeito = selo_efeito(efeito),
+              Base = sprintf('<a href="%s" target="_blank">%s</a>', link, htmltools::htmlEscape(base_legal)))
+  knitr::kable(tab, format = "html", escape = FALSE, table.attr = "class='table table-sm'")
+}
+
+# Indicadores de exposição: quanto do núcleo produtivo vende para fora de PE e
+# para o exterior (matriz NEREUS 2019), peso dos MEI entre as empresas (CNPJ)
+# e número de incentivos estaduais próprios (config/regulacao_cadeias.csv).
+exposicao_reforma <- function(ids, cad) {
+  nc <- tryCatch(ler_base("nereus_cad", ""), error = function(e) NULL)
+  qm <- tryCatch(ler_base("ql_mult", ""), error = function(e) NULL)
+  arq_reg <- caminho("config", "regulacao_cadeias.csv")
+  rg <- if (file.exists(arq_reg)) readr::read_csv(arq_reg, col_types = readr::cols(.default = "c"), show_col_types = FALSE) else tibble()
+  out <- tibble(cadeia_id = ids)
+  if (NROW(nc)) {
+    nuc <- cad$elos %>% distinct(cadeia_id, elo, nucleo)
+    v <- nc %>% filter(cadeia_id %in% ids) %>% left_join(nuc, by = c("cadeia_id", "elo")) %>% filter(coalesce(nucleo, TRUE)) %>%
+      distinct(cadeia_id, grupo, .keep_all = TRUE) %>% group_by(cadeia_id) %>%
+      summarise(fora = sum(vp * (vendas_outras_uf + vendas_exterior)) / sum(vp), exterior = sum(vp * vendas_exterior) / sum(vp), .groups = "drop")
+    out <- out %>% left_join(v, by = "cadeia_id")
+  }
+  if (NROW(qm)) out <- out %>% left_join(qm %>% filter(cadeia_id %in% ids) %>% group_by(cadeia_id) %>%
+                                           summarise(pct_mei = sum(mei, na.rm = TRUE) / sum(empresas, na.rm = TRUE), .groups = "drop"), by = "cadeia_id")
+  if (NROW(rg)) out <- out %>% left_join(rg %>% filter(cadeia_id %in% ids, tipo == "Incentivo fiscal", !grepl("SUDENE", instrumento)) %>%
+                                           count(cadeia_id, name = "incentivos"), by = "cadeia_id") %>% mutate(incentivos = coalesce(incentivos, 0L))
+  out
+}

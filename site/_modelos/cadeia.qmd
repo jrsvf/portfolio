@@ -634,6 +634,24 @@ if (!nrow(rg)) {
 }
 ```
 
+## Reforma tributária
+
+```{r}
+#| results: asis
+rf <- ler_reforma() %>% filter(cadeia_id == CADEIA)
+if (!nrow(rf)) {
+  cat('<p>A leitura da reforma tributária começou por três cadeias (fruticultura irrigada, têxtil e confecções e tecnologia da informação) e chega às demais nas próximas atualizações. O calendário e as regras gerais estão em <a href="../reforma-tributaria.html">Reforma tributária por cadeia</a>.</p>\n')
+} else {
+  n <- table(factor(rf$efeito, names(EFEITO_REFORMA)))
+  cat(paste0('<p>Como cada elo é tributado hoje e o que muda com o IBS, a CBS e o Imposto Seletivo, que substituem PIS, Cofins, IPI, ICMS e ISS até 2033. ',
+             'Pontos analisados: ', nrow(rf), ' (', paste(paste0(tolower(names(n)[n > 0]), ': ', n[n > 0]), collapse = "; "), '). ',
+             'O calendário e o que muda para Pernambuco estão em <a href="../reforma-tributaria.html">Reforma tributária por cadeia</a>.</p>\n'))
+  cat(tabela_reforma(rf), "\n")
+  cat(paste0('<p class="fonte">Fonte: Emenda Constitucional nº 132/2023 e Lei Complementar nº 214/2025, conferidas em ', max(rf$conferido_em),
+             '. Leitura de exposição por produto e regime, não simulação de imposto a pagar nem orientação jurídica. As alíquotas de referência ainda serão fixadas.</p>\n'))
+}
+```
+
 ## Resíduos e coprodutos
 
 ```{r}

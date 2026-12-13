@@ -1,0 +1,83 @@
+---
+title: "Reforma tributária por cadeia"
+description: "Como as cadeias produtivas de Pernambuco são tributadas hoje e o que muda com o IBS, a CBS e o Imposto Seletivo até 2033."
+---
+
+```{r}
+#| include: false
+source("_setup.R")
+rf <- ler_reforma()
+ids <- unique(rf$cadeia_id)
+nomes <- setNames(cad$meta$cadeia, cad$meta$cadeia_id)
+ex <- exposicao_reforma(ids, cad)
+```
+
+A reforma tributária do consumo (Emenda Constitucional nº 132/2023, regulamentada pela Lei Complementar nº 214/2025) troca cinco tributos por três. **PIS, Cofins e IPI** dão lugar à **CBS**, federal. **ICMS e ISS** dão lugar ao **IBS**, de estados e municípios. Um **Imposto Seletivo** passa a incidir sobre bens prejudiciais à saúde ou ao meio ambiente. O imposto deixa de ser cobrado onde se produz e passa a ser cobrado onde se consome, e cada empresa abate o que já foi pago nas compras.
+
+Na nova regra, o tratamento não depende da atividade da empresa (a CNAE), e sim do **produto** vendido (o código da mercadoria na NCM ou do serviço na NBS) e do **regime** (regular, Simples Nacional, regimes específicos). Por isso a leitura aqui é feita por cadeia, elo a elo: o que cada elo vende, como é tributado hoje e em que regime cai com a reforma.
+
+::: {.callout-note}
+## Como ler esta página
+É uma leitura de **exposição**, não uma simulação de imposto a pagar: as alíquotas de referência ainda serão fixadas e a carga de cada empresa depende de margem, compras e regime. Também não é orientação jurídica; cada linha traz a norma para conferência. Começamos por três cadeias bem diferentes (campo, indústria e serviços) e as demais entram nas próximas atualizações.
+:::
+
+## O calendário da transição
+
+| Ano | O que acontece |
+|:--|:--|
+| 2026 | Ano de teste: CBS de 0,9% e IBS de 0,1% destacados na nota fiscal, sem recolhimento efetivo. |
+| 2027 | A CBS passa a ser cobrada e PIS e Cofins acabam. O IPI vai a zero (exceto para o que concorre com a Zona Franca de Manaus). Começa o Imposto Seletivo. |
+| 2029 a 2032 | ICMS e ISS caem a 90%, 80%, 70% e 60% das alíquotas atuais, enquanto o IBS sobe na mesma proporção. Os incentivos de ICMS encolhem junto. |
+| 2033 | ICMS e ISS deixam de existir. Ficam CBS, IBS e Imposto Seletivo. |
+| 2029 em diante | A arrecadação do IBS migra aos poucos para o estado e o município de destino, numa transição de cerca de 50 anos. |
+
+<p class="fonte">Fonte: EC nº 132/2023 e LC nº 214/2025; <a href="https://www12.senado.leg.br/noticias/materias/2024/12/16/novos-tributos-comecam-a-ser-testados-em-2026-e-transicao-vai-ate-2033" target="_blank">Agência Senado, 16/12/2024</a>.</p>
+
+## Os regimes que mais pesam nas cadeias de Pernambuco
+
+| Regime | O que é | Exemplos nas cadeias |
+|:--|:--|:--|
+| Alíquota padrão | CBS e IBS cheios, com crédito de tudo o que foi comprado | Roupas, tecidos, software, serviços de TI |
+| Alíquota zero | Cesta Básica Nacional (art. 125 e Anexo I) e produtos hortícolas, frutas e ovos (art. 148 e Anexo XV) | Uva, manga, banana, coco, mandioca |
+| Redução de 60% | Alimentos do Anexo VII (art. 135), produtos agropecuários in natura (art. 137) e insumos agropecuários (art. 138) | Sucos e polpas naturais, fertilizantes e defensivos |
+| Redução de 30% | Serviços de profissões regulamentadas com conselho (art. 127) | Engenharia, arquitetura, contabilidade, economia |
+| Imposto Seletivo | Incide uma vez, sem crédito, sobre veículos, embarcações e aeronaves, fumo, bebidas alcoólicas e açucaradas, bens minerais e apostas (art. 409) | Vinho, cachaça, refrigerante |
+| Simples Nacional e MEI | Continuam; a empresa pode optar por recolher CBS e IBS por fora para dar crédito ao cliente (art. 41) | Confecções e facções do Agreste, startups |
+| Produtor rural não contribuinte | Receita anual abaixo de R$ 3,6 milhões fica fora de CBS e IBS, podendo optar por entrar (arts. 164 e 165) | Pequenos produtores de frutas |
+| Exportação | Imune, com direito ao crédito das compras (arts. 79 e 80) | Manga e uva, serviços de TI para o exterior |
+
+<p class="fonte">Fonte: <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank">Lei Complementar nº 214/2025</a>. Há ainda regimes específicos para combustíveis, serviços financeiros, imóveis, bares e restaurantes e hotelaria, entre outros.</p>
+
+## O que muda para Pernambuco
+
+- **Fim da guerra fiscal.** Os incentivos de ICMS, como PRODEPE, PROIND e as sistemáticas setoriais, perdem força a partir de 2029 e acabam com o ICMS em 2033. O Fundo de Compensação de Benefícios Fiscais cobre até 2032 os incentivos concedidos com contrapartida. Depois disso, a atração de investimento deixa de passar pelo imposto e passa a depender de logística, mão de obra, energia e do Fundo Nacional de Desenvolvimento Regional, criado pela emenda.
+- **Cobrança no destino.** O imposto fica com o estado onde está o comprador. Pernambuco consome mais do que produz em vários setores e tende a ganhar arrecadação no conjunto; perde, por outro lado, o imposto das cadeias que vendem muito para outros estados.
+- **Exportadores ganham crédito.** Quem exporta deixa de acumular crédito de ICMS difícil de usar, o que favorece a fruticultura do Vale do São Francisco.
+- **Serviços sentem mais.** Serviços intensivos em mão de obra têm pouco crédito a abater e hoje pagam ISS e PIS/Cofins com alíquotas baixas; vendendo para o consumidor final, tendem a pagar mais.
+
+## Cadeias analisadas
+
+```{r}
+#| results: asis
+n <- rf %>% count(cadeia_id, efeito) %>% tidyr::pivot_wider(names_from = efeito, values_from = n, values_fill = 0)
+for (k in names(EFEITO_REFORMA)) if (!k %in% names(n)) n[[k]] <- 0L
+t <- ex %>% left_join(n, by = "cadeia_id") %>%
+  transmute(Cadeia = sprintf('<a href="cadeias/%s.html#reforma-tributária">%s</a>', cadeia_id, nomes[cadeia_id]),
+            `Pontos` = Favorável + Neutro + Atenção + Desfavorável,
+            `Favorável` = Favorável, Neutro = Neutro, `Atenção` = Atenção, `Desfavorável` = Desfavorável,
+            `Vendas para fora de PE` = if ("fora" %in% names(ex)) fmt_pct(fora, 0) else "–",
+            `Vendas ao exterior` = if ("exterior" %in% names(ex)) fmt_pct(exterior, 1) else "–",
+            `Empresas que são MEI` = if ("pct_mei" %in% names(ex)) fmt_pct(pct_mei, 0) else "–",
+            `Incentivos estaduais próprios` = if ("incentivos" %in% names(ex)) as.character(incentivos) else "–")
+cat(knitr::kable(t, format = "html", escape = FALSE, align = "lrrrrrrrrr", table.attr = "class='table table-sm'"), "\n")
+cat('<p class="fonte">Vendas para fora de PE e ao exterior: participação nas vendas dos setores do núcleo produtivo da cadeia, matriz interestadual de insumo-produto de 2019 (NEREUS/USP); é uma medida do setor, mais ampla que a cadeia. MEI: participação entre os estabelecimentos ativos nos códigos da cadeia (CNPJ). Incentivos estaduais próprios: os da lista de regulação da cadeia, sem contar a SUDENE.</p>\n')
+```
+
+```{r}
+#| results: asis
+for (k in ids) {
+  cat(sprintf('\n### %s\n\n', nomes[k]))
+  cat(tabela_reforma(rf %>% filter(cadeia_id == k)), "\n")
+}
+cat(paste0('<p class="fonte">Efeito: <b>favorável</b> quando a carga ou o custo de crédito tende a cair; <b>neutro</b> quando fica parecido ou vira crédito para quem compra; <b>atenção</b> quando depende de alíquota ainda não fixada ou do regime da empresa; <b>desfavorável</b> quando a carga tende a subir ou some uma vantagem de Pernambuco. Normas conferidas em ', max(rf$conferido_em), '.</p>\n'))
+```
