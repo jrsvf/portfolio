@@ -3,7 +3,7 @@
 P <- "C:/Users/jose.vercosa/OneDrive - adepe.pe.gov.br/\u00c1rea de Trabalho/07_Pessoal/Escrita e Portf\u00f3lio/portfolio-jrsvf"
 setwd(P)
 # mensagem do commit no GitHub: troque a cada atualização
-MENSAGEM <- "Reforma tributaria nos municipios e layout da Historia no computador"   # sem acentos (vai pela linha de comando)
+MENSAGEM <- "Reforma nos municipios: numeros ate 2033 e metodologia"   # sem acentos (vai pela linha de comando)
 if (!nzchar(Sys.getenv("GITHUB_PAT"))) Sys.setenv(GITHUB_PAT = rstudioapi::askForPassword("Token do GitHub"))
 # rodada completa (sem PORTFOLIO_ALVOS): entram a matriz NEREUS e os QLs de empresas, exportações e produção
 Sys.setenv(PORTFOLIO_PROJETO = normalizePath(P, winslash = "/"), PASTA_PROJETO = normalizePath(P, winslash = "/"), PORTFOLIO_ALVOS = "")

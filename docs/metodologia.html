@@ -261,6 +261,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#matriz-interestadual-nereus" id="toc-matriz-interestadual-nereus" class="nav-link" data-scroll-target="#matriz-interestadual-nereus">Matriz interestadual NEREUS</a></li>
   </ul></li>
+  <li><a href="#reforma" id="toc-reforma" class="nav-link" data-scroll-target="#reforma">Reforma tributária</a>
+  <ul class="collapse">
+  <li><a href="#por-cadeia" id="toc-por-cadeia" class="nav-link" data-scroll-target="#por-cadeia">Por cadeia</a></li>
+  <li><a href="#reforma-municipios" id="toc-reforma-municipios" class="nav-link" data-scroll-target="#reforma-municipios">Nos municípios</a></li>
+  </ul></li>
   <li><a href="#detecção-de-lacunas" id="toc-detecção-de-lacunas" class="nav-link" data-scroll-target="#detecção-de-lacunas">Detecção de lacunas</a></li>
   <li><a href="#reprodutibilidade" id="toc-reprodutibilidade" class="nav-link" data-scroll-target="#reprodutibilidade">Reprodutibilidade</a></li>
   </ul>
@@ -473,7 +478,7 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;">IBC-R Pernambuco</td>
 <td style="text-align: left;">Banco Central</td>
-<td style="text-align: left;">01/2003 a 09/2026</td>
+<td style="text-align: left;">01/2003 a 10/2026</td>
 <td style="text-align: left;">API SGS</td>
 <td style="text-align: left;">13/12/2026</td>
 </tr>
@@ -597,6 +602,29 @@ window.Quarto = {
 <li><strong>QL da produção, do valor adicionado e das ocupações</strong> de PE contra o Brasil.</li>
 </ul>
 <p>As contas de energia, água e emissões da matriz são estimadas com coeficientes nacionais por setor: servem para comparar o tamanho dos setores, não a eficiência de PE.</p>
+</section>
+</section>
+<section id="reforma" class="level2">
+<h2 class="anchored" data-anchor-id="reforma">Reforma tributária</h2>
+<section id="por-cadeia" class="level3">
+<h3 class="anchored" data-anchor-id="por-cadeia">Por cadeia</h3>
+<p>A leitura por cadeia é uma lista curada (<code>config/reforma_cadeias.csv</code>): para cada elo, o produto vendido, como é tributado hoje, em que regime cai com a reforma e a norma que sustenta a leitura (EC 132/2023 e LC 214/2025, artigos conferidos no Planalto). O efeito é classificado em favorável, neutro, atenção ou desfavorável. É uma leitura de exposição, não uma simulação de imposto a pagar.</p>
+</section>
+<section id="reforma-municipios" class="level3">
+<h3 class="anchored" data-anchor-id="reforma-municipios">Nos municípios</h3>
+<p>A pergunta é como muda a <strong>fatia</strong> de cada município na receita de impostos sobre consumo, mantido o mesmo bolo estadual.</p>
+<p><strong>Receita de hoje.</strong> ISS e cota-parte do ICMS de cada município, receitas brutas realizadas da DCA (Anexo I-C) no SICONFI, de 2019 a 2025. Cada ano é corrigido até 2025 pela variação nominal do total do estado e a média dos anos vira a receita de referência. A LC 227/2026 (art. 115) faz o mesmo com os anos de 2019 a 2026, corrigidos pela variação nacional de ICMS e ISS.</p>
+<p><strong>Regra nova.</strong> Depois da transição, a receita do município vem de duas partes:</p>
+<ul>
+<li><strong>Parte própria do IBS</strong>, cobrada no destino, onde mora quem consome. Não há dado oficial de consumo por município; usamos o valor pago via Pix por pessoas físicas residentes em cada município (Banco Central, 12 meses até outubro de 2026). É um indicador de gasto dos moradores: inclui transferências entre pessoas e deixa de fora cartão e dinheiro.</li>
+<li><strong>Cota-parte do IBS estadual</strong>, repartida 80% pela população, 10% por indicadores de educação, 5% por indicadores ambientais e 5% em partes iguais (art. 158, § 2º, da Constituição; art. 128 da LC 227/2026). Como as leis estaduais de educação e meio ambiente ainda não existem, esses 15% foram distribuídos pela população.</li>
+</ul>
+<p><strong>Pesos das duas partes.</strong> 31% para a parte própria e 69% para a cota-parte, a divisão atual entre ISS e cota-parte do ICMS no total de Pernambuco. Os pesos reais vão depender das alíquotas de referência de estados e municípios, ainda não fixadas.</p>
+<p><strong>Transição.</strong> De 2029 a 2032, o IBS ocupa 10%, 20%, 30% e 40% do espaço de ICMS e ISS, e 80% desse IBS é repartido pela receita média histórica de cada município (LC 227/2026, arts. 109 e 114). Em 2033, ICMS e ISS acabam e a parte histórica é de 90%. Com isso, a variação em cada ano é</p>
+<p><span class="math display">\[\Delta_t = m_t \,(1 - r_t)\,\left(\frac{s^{novo}}{s^{hoje}} - 1\right)\]</span></p>
+<p>em que <span class="math inline">\(m_t\)</span> é a fatia do IBS no lugar de ICMS e ISS, <span class="math inline">\(r_t\)</span> a parte repartida pela média histórica e <span class="math inline">\(s\)</span> a participação do município no total do estado.</p>
+<p><strong>Por que os números param em 2033.</strong> Até 2033 as regras de repartição estão fixadas em lei e a conta depende só da fatia de hoje e da regra nova. Depois, a parte histórica cai cerca de 2 pontos por ano até 2077, e o resultado passa a depender de coisas que ainda não existem ou vão mudar: as alíquotas que cada município vai fixar, as leis estaduais de educação e meio ambiente, o crescimento de cada economia local e a compensação de 5% para os que mais perdem (art. 117 da LC 227/2026). Por isso, depois de 2033 mostramos só a <strong>tendência</strong>: tende a ganhar (fatia nova pelo menos 10% maior que a de hoje), perto do atual (entre 10% menor e 10% maior), tende a perder (de 10% a 40% menor) e perda forte (mais de 40% menor).</p>
+<p>Fernando de Noronha fica de fora: é distrito estadual e não tem ISS nem cota-parte próprios. Os dados de receita e de Pix são retratos guardados em <code>config/reforma_mun_receitas.csv</code> e <code>config/reforma_mun_pix.csv</code>; o cálculo está em <code>reforma_municipios()</code>, no fim de <code>R/07_site.R</code>.</p>
 </section>
 </section>
 <section id="detecção-de-lacunas" class="level2">

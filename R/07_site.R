@@ -284,8 +284,8 @@ exposicao_reforma <- function(ids, cad) {
 # arts. 109, 110, 114, 115, 117 e 128). É uma leitura de tendência, não previsão
 # de receita: as alíquotas de referência e as leis estaduais ainda não existem.
 # ---------------------------------------------------------------------------
-CLASSE_REFORMA_MUN <- c("Tende a ganhar" = "#2E7D32", "Perto do atual" = "#6B7280",
-                        "Tende a perder" = "#B7791F", "Perda forte" = "#C0392B")
+CLASSE_REFORMA_MUN <- c("Tende a ganhar" = "#2E7D32", "Perto do atual" = "#C9CED6",
+                        "Tende a perder" = "#E0A13A", "Perda forte" = "#C0392B")
 
 # parte da receita que já segue a regra nova em cada ano: m = fatia do IBS no lugar de
 # ICMS/ISS (10% a 40% de 2029 a 2032); r = parte do IBS repartida pela média histórica
@@ -299,7 +299,7 @@ retencao_ibs <- function(ano) {
 reforma_municipios <- function(pib_pop, municipios, rd = NULL,
                                arq_rec = caminho("config", "reforma_mun_receitas.csv"),
                                arq_pix = caminho("config", "reforma_mun_pix.csv"),
-                               anos_cenario = c(2029, 2032, 2040, 2050, 2078)) {
+                               anos_cenario = 2029:2033) {
   if (!file.exists(arq_rec) || !file.exists(arq_pix)) return(tibble())
   # médias anuais de ISS e cota-parte do ICMS por município, já corrigidas até o último ano
   # pela variação nominal do total do estado (art. 115 da LC 227/2026 usa a nacional)
@@ -337,18 +337,16 @@ reforma_municipios <- function(pib_pop, municipios, rd = NULL,
 mapa_reforma_mun <- function(malha, d) {
   m <- malha %>% mutate(id_municipio = as.character(id_municipio)) %>% left_join(d, by = "id_municipio")
   m <- m[as.character(m$id_municipio) != "2605459", ]
-  v <- (m$indice - 1) * 100
-  pal <- leaflet::colorBin(c("#C0392B", "#E08E6D", "#F3E3D3", "#B9D9C0", "#2E7D32"), domain = v,
-                           bins = c(-Inf, -40, -10, 10, 40, Inf), na.color = "#F2F3F4")
-  rot <- sprintf("<strong>%s</strong><br/>%s<br/>Longo prazo: %s%s%% da receita de ISS + cota do ICMS<br/>Hoje: %s por habitante",
-                 m$municipio, ifelse(is.na(m$classe), "sem dados", m$classe), ifelse(v >= 0, "+", ""),
-                 fmt_num(v, 0), paste0("R$ ", fmt_num(m$rpc_hoje, 0))) %>% lapply(htmltools::HTML)
+  pal <- leaflet::colorFactor(unname(CLASSE_REFORMA_MUN), levels = names(CLASSE_REFORMA_MUN), na.color = "#F2F3F4")
+  v33 <- 100 * m$v2033
+  rot <- sprintf("<strong>%s</strong><br/>Tendência depois de 2033: %s<br/>Em 2033: %s%s%% frente à regra de hoje<br/>Hoje: R$ %s por habitante",
+                 m$municipio, ifelse(is.na(m$classe), "sem dados", tolower(m$classe)), ifelse(v33 >= 0, "+", ""),
+                 fmt_num(v33, 1), fmt_num(m$rpc_hoje, 0)) %>% lapply(htmltools::HTML)
   bb <- as.numeric(sf::st_bbox(m))
   leaflet::leaflet(m, options = leaflet::leafletOptions(zoomSnap = 0.25)) %>%
     leaflet::fitBounds(bb[1], bb[2], bb[3], bb[4]) %>%
-    leaflet::addPolygons(fillColor = ~pal(v), weight = 0.6, color = "white", fillOpacity = 0.9, label = rot,
+    leaflet::addPolygons(fillColor = ~pal(classe), weight = 0.6, color = "white", fillOpacity = 0.9, label = rot,
                          highlightOptions = leaflet::highlightOptions(weight = 2, color = "#2C3E50", bringToFront = TRUE)) %>%
-    leaflet::addLegend("bottomright", colors = c("#2E7D32", "#B9D9C0", "#F3E3D3", "#E08E6D", "#C0392B"),
-                       labels = c("ganha mais de 40%", "ganha 10% a 40%", "entre -10% e +10%", "perde 10% a 40%", "perde mais de 40%"),
-                       title = "Depois da transição", opacity = 0.9)
+    leaflet::addLegend("bottomright", colors = unname(rev(CLASSE_REFORMA_MUN)), labels = rev(names(CLASSE_REFORMA_MUN)),
+                       title = "Tendência depois de 2033", opacity = 0.9)
 }
