@@ -61,7 +61,15 @@ Na nova regra, o tratamento não depende da atividade da empresa (a CNAE), e sim
 #| include: false
 pib_pop <- ler_base("pib_pop")
 rd_mun <- tryCatch(ler_base("rd"), error = function(e) NULL)
-rm_mun <- reforma_municipios(pib_pop, municipios, rd_mun)
+rais_mun <- tryCatch(ler_base("rais_secao"), error = function(e) NULL)
+ipca_mun <- tryCatch(ler_base("ipca"), error = function(e) NULL)
+rm_mun <- reforma_municipios(pib_pop, municipios, rd_mun, rais_mun, ipca_mun)
+# sensibilidade: outras formas de medir o destino do consumo
+sens_mun <- if (NROW(rm_mun)) list(
+  "Principal: metade onde se mora, metade onde se compra" = rm_mun,
+  "Só onde se mora (Censo x POF)" = reforma_municipios(pib_pop, municipios, rd_mun, rais_mun, ipca_mun, peso_loja = 0),
+  "Só onde se compra (comércio e serviços, RAIS)" = reforma_municipios(pib_pop, municipios, rd_mun, rais_mun, ipca_mun, peso_loja = 1),
+  "Pix de pessoas e empresas (versão anterior)" = reforma_municipios(pib_pop, municipios, rd_mun, rais_mun, ipca_mun, fonte = "pix")) else list()
 tem_mun <- NROW(rm_mun) > 0
 ```
 
@@ -134,6 +142,27 @@ if (tem_mun) {
 }
 ```
 
+```{r}
+#| results: asis
+if (tem_mun && length(sens_mun)) {
+  ordem <- c("Tende a ganhar", "Perto do atual", "Tende a perder", "Perda forte")
+  ref <- sens_mun[[1]]
+  chave_id <- c("2611606", "2607901", "2604106", "2611101", "2610707", "2607208")
+  chave <- nome_mun(chave_id)
+  linhas <- lapply(names(sens_mun), function(n) {
+    x <- sens_mun[[n]]
+    cont <- vapply(ordem, function(cl) sum(x$classe == cl), integer(1))
+    muda <- sum(x$classe != ref$classe[match(x$id_municipio, ref$id_municipio)], na.rm = TRUE)
+    idx <- vapply(chave_id, function(m) { v <- x$indice[x$id_municipio == m]; if (length(v)) fmt_num(v, 2) else "–" }, character(1))
+    c(`Como se mede o destino` = n, setNames(as.character(cont), ordem), `Mudam de grupo` = as.character(muda), setNames(idx, chave))
+  })
+  t <- as.data.frame(do.call(rbind, linhas), check.names = FALSE)
+  cat('<p><b>Quanto o resultado depende da forma de medir o consumo?</b> Pouco. A tabela refaz a conta com outras bases; as colunas com nomes de municípios mostram a razão entre a fatia nova e a de hoje (acima de 1, ganha).</p>\n')
+  cat(knitr::kable(t, format = "html", escape = TRUE, align = c("l", rep("r", ncol(t) - 1)), table.attr = "class='table table-sm'"), "\n")
+  cat('<p><b>E comparado com o Ipea?</b> A nota técnica de 2023 do Ipea (Gobetti, Orair e Monteiro), que usa renda e POF para estimar a base de consumo, não publica todos os municípios, mas o que mostra de Pernambuco bate com esta conta: Ipojuca é o único do estado entre os 32 do país com risco de perder receita no fim da transição; Brejo da Madre de Deus, o de menor receita por habitante no estudo, é aqui o que mais ganha; e Camaragibe e São Lourenço da Mata são os pernambucanos entre as 40 cidades grandes que mais ganham. As diferenças de método estão na <a href="metodologia.html#reforma-municipios">metodologia</a>.</p>\n')
+}
+```
+
 ### Município a município
 
 ```{r}
@@ -157,7 +186,7 @@ if (tem_mun) {
 #| results: asis
 if (tem_mun) {
   ar <- attr(rm_mun, "anos_rec")
-  cat(sprintf('<p class="fonte">Colunas de ano: quanto a receita do município (ISS e cota do ICMS, depois IBS) ficaria acima ou abaixo do que seria pela regra de hoje, mantido o mesmo bolo estadual e antes da compensação do art. 117 da LC 227/2026. Até 2033 as regras de repartição já estão fixadas em lei; depois, só a tendência. Receita de hoje: média de %d a %d do ISS e da cota-parte do ICMS (receitas brutas realizadas, DCA/SICONFI), corrigida pela variação nominal do total do estado (o art. 115 da LC 227/2026 usa a variação nacional). Regra nova: %s%% pelo destino do consumo (metade pelo Pix pago por pessoas físicas residentes, que capta compras a distância e serviços no domicílio, e metade pelo Pix recebido pelas empresas do município, que capta vendas em loja e serviços presenciais; Banco Central, 12 meses até outubro de 2026) e %s%% pela cota-parte nova (95%% pela população de %d e 5%% em partes iguais; a parte de educação e meio ambiente, ainda sem lei estadual, foi distribuída pela população). Os pesos repetem a divisão atual entre ISS e cota-parte no estado. Peso da indústria: valor adicionado da indústria no PIB municipal, IBGE.</p>\n',
+  cat(sprintf('<p class="fonte">Colunas de ano: quanto a receita do município (ISS e cota do ICMS, depois IBS) ficaria acima ou abaixo do que seria pela regra de hoje, mantido o mesmo bolo estadual e antes da compensação do art. 117 da LC 227/2026. Até 2033 as regras de repartição já estão fixadas em lei; depois, só a tendência. Receita de hoje: média de %d a %d do ISS e da cota-parte do ICMS (receitas brutas realizadas, DCA/SICONFI), corrigida pela variação nominal do total do estado (o art. 115 da LC 227/2026 usa a variação nacional). Regra nova: %s%% pelo destino do consumo (metade pelo consumo das famílias onde moram, estimado com a renda do Censo 2022 e a parcela gasta em consumo em cada faixa de renda pela POF 2017-2018 de Pernambuco; metade pelo emprego formal em comércio e serviços às famílias, RAIS, que indica onde se compra) e %s%% pela cota-parte nova (95%% pela população de %d e 5%% em partes iguais; a parte de educação e meio ambiente, ainda sem lei estadual, foi distribuída pela população). Os pesos repetem a divisão atual entre ISS e cota-parte no estado. Peso da indústria: valor adicionado da indústria no PIB municipal, IBGE.</p>\n',
               ar[1], ar[2], fmt_num(100 * attr(rm_mun, "alfa"), 0), fmt_num(100 * (1 - attr(rm_mun, "alfa")), 0), max(pib_pop$ano[!is.na(pib_pop$populacao)])))
 }
 ```
@@ -167,7 +196,8 @@ if (tem_mun) {
 - **Alíquotas.** Cada município poderá fixar alíquota de IBS acima ou abaixo da de referência; aqui todos ficam na de referência.
 - **Crescimento.** O bolo total deve mudar com a economia e com o fim da guerra fiscal; aqui só se compara a fatia de cada município.
 - **Rede de proteção.** Os 5% do art. 117 da LC 227/2026 vão para os que mais perdem e reduzem as perdas mostradas.
-- **Consumo.** O Pix é um indicador, não o consumo tributável: o pago pelas pessoas inclui transferências entre elas, o recebido pelas empresas inclui vendas entre empresas, e ambos deixam de fora cartão e dinheiro. A divisão meio a meio entre os dois também é uma hipótese.
+- **Consumo.** Não há dado oficial de consumo por município. A conta usa a renda do Censo 2022 com a parcela gasta em consumo pela POF, e o emprego no comércio e nos serviços às famílias para saber onde se compra; a divisão meio a meio entre os dois é uma hipótese. O quadro de sensibilidade mostra que o resultado muda pouco com outras escolhas.
+- **Compras do governo.** O IBS sobre o que a prefeitura compra fica todo com ela (art. 149-C da Constituição). Essa parte não entra na conta e favorece quem tem orçamento maior por habitante.
 - **Orçamento total.** ISS e cota do ICMS são só parte da receita municipal; FPM, Fundeb e outras transferências não entram na conta.
 - **Empresas incentivadas.** Para os municípios com muita indústria, o risco maior durante a transição é outro: os incentivos de ICMS encolhem de 2029 a 2032 e acabam em 2033, e decisões de investimento podem mudar antes de qualquer efeito na receita.
 :::

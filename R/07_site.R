@@ -296,28 +296,61 @@ retencao_ibs <- function(ano) {
   list(m = m, r = r)
 }
 
-reforma_municipios <- function(pib_pop, municipios, rd = NULL,
+# Consumo das famílias por município (local de residência): massa de rendimento domiciliar do
+# Censo 2022 (tabelas 10295 e 10296) vezes a parcela gasta em consumo em cada faixa de renda per
+# capita, pela POF 2017-2018 de Pernambuco (tabelas 6715, 6974 e 6977), sem o aluguel imputado.
+consumo_familias <- function(censo, pof, ipca = NULL, sm = 1212) {
+  defl <- 1
+  if (!is.null(ipca) && all(c(2018, 2022) %in% ipca$ano)) defl <- ipca$indice[ipca$ano == 2022] / ipca$indice[ipca$ano == 2018]
+  y_pof <- pof$renda_familiar / pof$tamanho_familia * defl                 # renda per capita da faixa, em R$ de 2022
+  p_pof <- (pof$consumo - pof$aluguel_nao_monetario) / pof$renda_familiar   # parcela da renda gasta em consumo
+  meio <- c(ate_1_4 = .125, de_1_4_a_1_2 = .375, de_1_2_a_1 = .75, de_1_a_2 = 1.5, de_2_a_3 = 2.5, de_3_a_5 = 4,
+            de_5_a_10 = 7.5, de_10_a_15 = 12.5, de_15_a_20 = 17.5, mais_20 = 25) * sm
+  p_meio <- stats::approx(log(y_pof), p_pof, xout = log(meio), rule = 2)$y
+  n <- as.matrix(censo[, names(meio)]); n[is.na(n)] <- 0
+  renda_faixas <- as.vector(n %*% meio); cons_faixas <- as.vector(n %*% (meio * p_meio))
+  massa <- censo$rdpc_medio * censo$moradores * 12
+  tibble(id_municipio = as.character(censo$id_municipio), massa_renda = massa,
+         consumo = massa * cons_faixas / renda_faixas, propensao = cons_faixas / renda_faixas)
+}
+
+reforma_municipios <- function(pib_pop, municipios, rd = NULL, rais_secao = NULL, ipca = NULL,
                                arq_rec = caminho("config", "reforma_mun_receitas.csv"),
                                arq_pix = caminho("config", "reforma_mun_pix.csv"),
-                               anos_cenario = 2029:2033, peso_pj = 0.5) {
-  if (!file.exists(arq_rec) || !file.exists(arq_pix)) return(tibble())
+                               arq_censo = caminho("config", "reforma_mun_censo.csv"),
+                               arq_pof = caminho("config", "reforma_pof_pe.csv"),
+                               anos_cenario = 2029:2033, peso_loja = 0.5, fonte = c("censo", "pix")) {
+  fonte <- match.arg(fonte)
+  if (!file.exists(arq_rec)) return(tibble())
   # médias anuais de ISS e cota-parte do ICMS por município, já corrigidas até o último ano
   # pela variação nominal do total do estado (art. 115 da LC 227/2026 usa a nacional)
   base <- readr::read_csv(arq_rec, col_types = "cddii") %>%
     mutate(iss = coalesce(iss, 0), cota = coalesce(cota, 0), receita = iss + cota) %>% filter(receita > 0)
-  pix <- readr::read_csv(arq_pix, col_types = "cdd")
+  pix <- if (file.exists(arq_pix)) readr::read_csv(arq_pix, col_types = "cdd") else tibble(id_municipio = character(), pix_pf = numeric(), pix_pj_recebido = numeric())
+  # onde a compra acontece: emprego formal em comércio e serviços às famílias (RAIS, seções G, I, R e S)
+  loja <- if (!is.null(rais_secao) && NROW(rais_secao)) rais_secao %>% filter(ano == max(ano), secao %in% c("G", "I", "R", "S")) %>%
+    group_by(id_municipio = as.character(id_municipio)) %>% summarise(emp_loja = sum(emprego, na.rm = TRUE), .groups = "drop") else
+    tibble(id_municipio = character(), emp_loja = numeric())
+  casa <- if (file.exists(arq_censo) && file.exists(arq_pof)) {
+    consumo_familias(readr::read_csv(arq_censo, na = c("", "-"), col_types = readr::cols(id_municipio = "c", .default = "d")),
+                     readr::read_csv(arq_pof, show_col_types = FALSE), ipca)
+  } else tibble(id_municipio = character(), consumo = numeric())
   pop <- pib_pop %>% filter(!is.na(populacao)) %>% filter(ano == max(ano)) %>%
     transmute(id_municipio = as.character(id_municipio), populacao, ano_pop = ano,
               ind = if ("va_industria" %in% names(pib_pop)) va_industria / pib else NA_real_)
   d <- base %>% inner_join(pop, by = "id_municipio") %>% left_join(pix, by = "id_municipio") %>%
-    filter(!is.na(pix_pf), !is.na(pix_pj_recebido))
+    left_join(casa, by = "id_municipio") %>% left_join(loja, by = "id_municipio") %>% mutate(emp_loja = coalesce(emp_loja, 0))
+  d <- if (fonte == "censo") filter(d, !is.na(consumo)) else filter(d, !is.na(pix_pf), !is.na(pix_pj_recebido))
   alfa <- sum(d$iss) / sum(d$receita)   # peso do imposto municipal próprio no total
   n <- nrow(d)
   d <- d %>% mutate(
     s_hoje = receita / sum(receita),
     # destino do consumo (LC 214, art. 11): bem e serviço presencial ficam onde está a loja ou o prestador;
-    # serviço remoto e entrega, no domicílio de quem compra. Mistura o Pix pago pelos moradores com o recebido pelas empresas
-    s_consumo = (1 - peso_pj) * pix_pf / sum(pix_pf) + peso_pj * pix_pj_recebido / sum(pix_pj_recebido),
+    # serviço remoto e entrega, no domicílio de quem compra. Parte pelo consumo de quem mora (Censo x POF)
+    # e parte pela localização do comércio e dos serviços às famílias (RAIS). Com fonte = "pix", a versão antiga.
+    s_casa = if (fonte == "censo") consumo / sum(consumo) else pix_pf / sum(pix_pf),
+    s_loja = if (fonte == "censo") emp_loja / sum(emp_loja) else pix_pj_recebido / sum(pix_pj_recebido),
+    s_consumo = (1 - peso_loja) * s_casa + peso_loja * s_loja,
     s_cota = 0.95 * populacao / sum(populacao) + 0.05 / n,   # 80% pop + 15% educ./ambiente (a definir, aqui por pop.) + 5% iguais
     s_novo = alfa * s_consumo + (1 - alfa) * s_cota,
     indice = s_novo / s_hoje,
@@ -332,7 +365,8 @@ reforma_municipios <- function(pib_pop, municipios, rd = NULL,
   d <- d %>% mutate(municipio = municipios$municipio[match(id_municipio, as.character(municipios$id_municipio))])
   if (!is.null(rd)) d <- d %>% left_join(rd %>% mutate(id_municipio = as.character(id_municipio)), by = "id_municipio")
   attr(d, "alfa") <- alfa
-  attr(d, "peso_pj") <- peso_pj
+  attr(d, "peso_loja") <- peso_loja
+  attr(d, "fonte") <- fonte
   attr(d, "anos_rec") <- c(min(base$ano_ini), max(base$ano_fim))
   d
 }
