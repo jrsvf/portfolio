@@ -150,13 +150,13 @@ A leitura por cadeia é uma lista curada (`config/reforma_cadeias.csv`): para ca
 
 ### Nos municípios {#reforma-municipios}
 
-A pergunta é como muda a **fatia** de cada município na receita de impostos sobre consumo, mantido o mesmo bolo estadual.
+A pergunta é como muda a **fatia** de cada município na receita de impostos sobre consumo, mantido o mesmo bolo estadual. Entram o ISS e a cota-parte do ICMS de hoje e, depois, o IBS municipal e a cota-parte do IBS estadual. A CBS fica de fora porque é federal. O IBS é arrecadado pelo Comitê Gestor do IBS e repassado a cada município, inclusive a cota-parte, que vai direto aos municípios sem passar pelo estado (LC 227/2026, art. 2º, § 1º, IX, e art. 128); isso vale durante e depois da transição.
 
 **Receita de hoje.** ISS e cota-parte do ICMS de cada município, receitas brutas realizadas da DCA (Anexo I-C) no SICONFI, de 2019 a 2025. Cada ano é corrigido até 2025 pela variação nominal do total do estado e a média dos anos vira a receita de referência. A LC 227/2026 (art. 115) faz o mesmo com os anos de 2019 a 2026, corrigidos pela variação nacional de ICMS e ISS.
 
 **Regra nova.** Depois da transição, a receita do município vem de duas partes:
 
-- **Parte própria do IBS**, cobrada no destino, onde mora quem consome. Não há dado oficial de consumo por município; usamos o valor pago via Pix por pessoas físicas residentes em cada município (Banco Central, 12 meses até outubro de 2026). É um indicador de gasto dos moradores: inclui transferências entre pessoas e deixa de fora cartão e dinheiro.
+- **Parte própria do IBS**, cobrada no destino do consumo. Destino não é o mesmo que residência: pelo art. 11 da LC 214/2025, um bem é tributado onde é entregue (na compra presencial, onde fica a loja), um serviço presencial onde é prestado, e só as compras a distância e os serviços remotos no domicílio de quem compra. Não há dado oficial de consumo por município; usamos o Pix (Banco Central, 12 meses até outubro de 2026) em duas metades: o valor pago por pessoas físicas residentes, que aproxima o consumo no domicílio, e o valor recebido pelas empresas do município, que aproxima as vendas em loja e os serviços presenciais. São indicadores, não o consumo tributável: o primeiro inclui transferências entre pessoas, o segundo inclui vendas entre empresas, e os dois deixam de fora cartão e dinheiro. A divisão meio a meio é uma hipótese; com só o Pix dos moradores, os polos comerciais (Recife, Caruaru, Petrolina) apareceriam perdendo mais e as cidades-dormitório ganhando mais.
 - **Cota-parte do IBS estadual**, repartida 80% pela população, 10% por indicadores de educação, 5% por indicadores ambientais e 5% em partes iguais (art. 158, § 2º, da Constituição; art. 128 da LC 227/2026). Como as leis estaduais de educação e meio ambiente ainda não existem, esses 15% foram distribuídos pela população.
 
 **Pesos das duas partes.** 31% para a parte própria e 69% para a cota-parte, a divisão atual entre ISS e cota-parte do ICMS no total de Pernambuco. Os pesos reais vão depender das alíquotas de referência de estados e municípios, ainda não fixadas.

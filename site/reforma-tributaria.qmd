@@ -82,7 +82,16 @@ if (!tem_mun) cat('<p class="aviso">Base de receitas municipais indisponível ne
 
 Hoje a receita de impostos sobre consumo de um município vem de duas fontes. O **ISS**, cobrado pelo próprio município onde o prestador do serviço está. E a **cota-parte do ICMS**, os 25% do imposto estadual repassados pelo estado, repartidos sobretudo pelo valor adicionado gerado em cada município: quem tem refinaria, porto, usina ou fábrica grande recebe muito mais por habitante.
 
-Com a reforma, as duas fontes viram IBS e mudam de lógica. A parte própria do município passa a ser cobrada **onde mora quem consome**, e não onde está a empresa. A cota-parte deixa de seguir o valor adicionado e passa a ser repartida **80% pela população**, 10% por indicadores de educação, 5% por indicadores ambientais (os dois definidos em lei estadual) e 5% em partes iguais. Por isso a reforma tende a tirar dos polos de produção e dar aos municípios populosos com pouca indústria.
+Com a reforma, as duas fontes viram IBS e mudam de lógica. A parte própria do município passa a ser cobrada **onde o consumo acontece**: onde a mercadoria é entregue ou o serviço é prestado (numa compra na loja, é onde fica a loja) e, nas compras a distância e nos serviços remotos, no domicílio de quem compra (LC 214/2025, art. 11). Deixa de importar onde a empresa produz. A cota-parte deixa de seguir o valor adicionado e passa a ser repartida **80% pela população**, 10% por indicadores de educação, 5% por indicadores ambientais (os dois definidos em lei estadual) e 5% em partes iguais. Por isso a reforma tende a tirar dos polos de produção e dar aos municípios populosos com pouca indústria.
+
+::: {.callout-note}
+## Quem arrecada e quem fica com o dinheiro
+- **CBS** é federal e substitui PIS e Cofins, que já eram federais. Não vai para estados nem municípios e não entra nesta conta.
+- **IBS** não é estadual: é de competência compartilhada entre estados e municípios (art. 156-A da Constituição). Cada município fixa por lei a própria alíquota. Quem arrecada é o **Comitê Gestor do IBS**, com representantes dos estados e dos municípios, que repassa a cada um a sua parte.
+- **Os 25% do IBS estadual** que pertencem aos municípios (art. 158, IV, b) são retidos pelo Comitê Gestor e distribuídos **direto** aos municípios, sem passar pelo caixa do estado (LC 227/2026, art. 2º, § 1º, IX, e art. 128).
+- **Depois da transição continua assim.** O que acaba em 2077 é só a repartição pela média histórica; a receita segue sendo do município, pelo destino do consumo e pelos critérios da cota-parte.
+- **O que o município perde é a cobrança, não a receita:** deixa de arrecadar o ISS por conta própria e passa a receber por repasse do Comitê Gestor.
+:::
 
 A mudança é lenta por desenho:
 
@@ -117,8 +126,11 @@ if (tem_mun) mapa_reforma_mun(malha, rm_mun)
 if (tem_mun) {
   g <- rm_mun %>% arrange(indice)
   top <- function(x) paste(x$municipio, collapse = ", ")
-  cat(sprintf('<p>Os que mais tendem a perder depois de 2033 são municípios que hoje recebem muito por habitante por causa de grande indústria, porto ou usina: %s. Os que mais tendem a ganhar são os que hoje recebem pouco por habitante e têm consumo relevante dos moradores: %s.</p>\n',
+  cat(sprintf('<p>Os que mais tendem a perder depois de 2033 são municípios que hoje recebem muito por habitante por causa de grande indústria, porto ou usina: %s. Os que mais tendem a ganhar são os que hoje recebem pouco por habitante e têm comércio e consumo relevantes: %s.</p>\n',
               top(head(g, 6)), top(head(arrange(g, desc(indice)), 6))))
+  perde <- rm_mun$classe %in% c("Tende a perder", "Perda forte"); ganha <- rm_mun$classe == "Tende a ganhar"
+  cat(sprintf('<p>Contar municípios engana: os %d que tendem a perder concentram hoje <b>%s</b> da receita de ISS e cota do ICMS do estado, e os %d que tendem a ganhar, %s. É uma redistribuição dos polos maiores para os demais. E é uma fatia de parte do orçamento: nos municípios pequenos, FPM e Fundeb pesam mais que ISS e ICMS, então o efeito no orçamento total é menor que o mostrado.</p>\n',
+              sum(perde), fmt_pct(sum(rm_mun$s_hoje[perde]), 0), sum(ganha), fmt_pct(sum(rm_mun$s_hoje[ganha]), 0)))
 }
 ```
 
@@ -145,7 +157,7 @@ if (tem_mun) {
 #| results: asis
 if (tem_mun) {
   ar <- attr(rm_mun, "anos_rec")
-  cat(sprintf('<p class="fonte">Colunas de ano: quanto a receita do município (ISS e cota do ICMS, depois IBS) ficaria acima ou abaixo do que seria pela regra de hoje, mantido o mesmo bolo estadual e antes da compensação do art. 117 da LC 227/2026. Até 2033 as regras de repartição já estão fixadas em lei; depois, só a tendência. Receita de hoje: média de %d a %d do ISS e da cota-parte do ICMS (receitas brutas realizadas, DCA/SICONFI), corrigida pela variação nominal do total do estado (o art. 115 da LC 227/2026 usa a variação nacional). Regra nova: %s%% pelo consumo dos moradores (valor pago via Pix por pessoas físicas residentes, Banco Central, 12 meses até outubro de 2026) e %s%% pela cota-parte nova (95%% pela população de %d e 5%% em partes iguais; a parte de educação e meio ambiente, ainda sem lei estadual, foi distribuída pela população). Os pesos repetem a divisão atual entre ISS e cota-parte no estado. Peso da indústria: valor adicionado da indústria no PIB municipal, IBGE.</p>\n',
+  cat(sprintf('<p class="fonte">Colunas de ano: quanto a receita do município (ISS e cota do ICMS, depois IBS) ficaria acima ou abaixo do que seria pela regra de hoje, mantido o mesmo bolo estadual e antes da compensação do art. 117 da LC 227/2026. Até 2033 as regras de repartição já estão fixadas em lei; depois, só a tendência. Receita de hoje: média de %d a %d do ISS e da cota-parte do ICMS (receitas brutas realizadas, DCA/SICONFI), corrigida pela variação nominal do total do estado (o art. 115 da LC 227/2026 usa a variação nacional). Regra nova: %s%% pelo destino do consumo (metade pelo Pix pago por pessoas físicas residentes, que capta compras a distância e serviços no domicílio, e metade pelo Pix recebido pelas empresas do município, que capta vendas em loja e serviços presenciais; Banco Central, 12 meses até outubro de 2026) e %s%% pela cota-parte nova (95%% pela população de %d e 5%% em partes iguais; a parte de educação e meio ambiente, ainda sem lei estadual, foi distribuída pela população). Os pesos repetem a divisão atual entre ISS e cota-parte no estado. Peso da indústria: valor adicionado da indústria no PIB municipal, IBGE.</p>\n',
               ar[1], ar[2], fmt_num(100 * attr(rm_mun, "alfa"), 0), fmt_num(100 * (1 - attr(rm_mun, "alfa")), 0), max(pib_pop$ano[!is.na(pib_pop$populacao)])))
 }
 ```
@@ -155,7 +167,8 @@ if (tem_mun) {
 - **Alíquotas.** Cada município poderá fixar alíquota de IBS acima ou abaixo da de referência; aqui todos ficam na de referência.
 - **Crescimento.** O bolo total deve mudar com a economia e com o fim da guerra fiscal; aqui só se compara a fatia de cada município.
 - **Rede de proteção.** Os 5% do art. 117 da LC 227/2026 vão para os que mais perdem e reduzem as perdas mostradas.
-- **Consumo.** O Pix das pessoas físicas é um indicador do gasto dos moradores, não o consumo tributável: inclui transferências entre pessoas e deixa de fora cartão e dinheiro.
+- **Consumo.** O Pix é um indicador, não o consumo tributável: o pago pelas pessoas inclui transferências entre elas, o recebido pelas empresas inclui vendas entre empresas, e ambos deixam de fora cartão e dinheiro. A divisão meio a meio entre os dois também é uma hipótese.
+- **Orçamento total.** ISS e cota do ICMS são só parte da receita municipal; FPM, Fundeb e outras transferências não entram na conta.
 - **Empresas incentivadas.** Para os municípios com muita indústria, o risco maior durante a transição é outro: os incentivos de ICMS encolhem de 2029 a 2032 e acabam em 2033, e decisões de investimento podem mudar antes de qualquer efeito na receita.
 :::
 

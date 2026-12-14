@@ -299,7 +299,7 @@ retencao_ibs <- function(ano) {
 reforma_municipios <- function(pib_pop, municipios, rd = NULL,
                                arq_rec = caminho("config", "reforma_mun_receitas.csv"),
                                arq_pix = caminho("config", "reforma_mun_pix.csv"),
-                               anos_cenario = 2029:2033) {
+                               anos_cenario = 2029:2033, peso_pj = 0.5) {
   if (!file.exists(arq_rec) || !file.exists(arq_pix)) return(tibble())
   # médias anuais de ISS e cota-parte do ICMS por município, já corrigidas até o último ano
   # pela variação nominal do total do estado (art. 115 da LC 227/2026 usa a nacional)
@@ -310,12 +310,14 @@ reforma_municipios <- function(pib_pop, municipios, rd = NULL,
     transmute(id_municipio = as.character(id_municipio), populacao, ano_pop = ano,
               ind = if ("va_industria" %in% names(pib_pop)) va_industria / pib else NA_real_)
   d <- base %>% inner_join(pop, by = "id_municipio") %>% left_join(pix, by = "id_municipio") %>%
-    filter(!is.na(pix_pf))
+    filter(!is.na(pix_pf), !is.na(pix_pj_recebido))
   alfa <- sum(d$iss) / sum(d$receita)   # peso do imposto municipal próprio no total
   n <- nrow(d)
   d <- d %>% mutate(
     s_hoje = receita / sum(receita),
-    s_consumo = pix_pf / sum(pix_pf),
+    # destino do consumo (LC 214, art. 11): bem e serviço presencial ficam onde está a loja ou o prestador;
+    # serviço remoto e entrega, no domicílio de quem compra. Mistura o Pix pago pelos moradores com o recebido pelas empresas
+    s_consumo = (1 - peso_pj) * pix_pf / sum(pix_pf) + peso_pj * pix_pj_recebido / sum(pix_pj_recebido),
     s_cota = 0.95 * populacao / sum(populacao) + 0.05 / n,   # 80% pop + 15% educ./ambiente (a definir, aqui por pop.) + 5% iguais
     s_novo = alfa * s_consumo + (1 - alfa) * s_cota,
     indice = s_novo / s_hoje,
@@ -330,6 +332,7 @@ reforma_municipios <- function(pib_pop, municipios, rd = NULL,
   d <- d %>% mutate(municipio = municipios$municipio[match(id_municipio, as.character(municipios$id_municipio))])
   if (!is.null(rd)) d <- d %>% left_join(rd %>% mutate(id_municipio = as.character(id_municipio)), by = "id_municipio")
   attr(d, "alfa") <- alfa
+  attr(d, "peso_pj") <- peso_pj
   attr(d, "anos_rec") <- c(min(base$ano_ini), max(base$ano_fim))
   d
 }
