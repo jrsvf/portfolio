@@ -94,9 +94,10 @@ grafico_area_empilhada <- function(df, x, y, cor, titulo_y = NULL) {
 altura_barras <- function(n) max(220, 60 + 34 * n)
 
 grafico_barras_h <- function(df, rotulo, valor, titulo_x = NULL, cor = PALETA$principal, formato = ",.0f",
-                             hover = NULL) {
+                             hover = NULL, ordenar = TRUE) {
   df$.hover <- if (is.null(hover)) df[[rotulo]] else hover
-  df <- df %>% arrange(.data[[valor]])
+  # ordenar = FALSE mantém a ordem recebida, de cima para baixo (ex.: faixas de renda)
+  df <- if (ordenar) df %>% arrange(.data[[valor]]) else df[rev(seq_len(nrow(df))), , drop = FALSE]
   p <- plotly::plot_ly(df, y = factor(df[[rotulo]], levels = df[[rotulo]]), x = df[[valor]], height = altura_barras(nrow(df)),
                        type = "bar", orientation = "h", marker = list(color = cor), customdata = df$.hover,
                        hovertemplate = paste0("%{customdata}: %{x:", formato, "}<extra></extra>"))
@@ -371,19 +372,26 @@ reforma_municipios <- function(pib_pop, municipios, rd = NULL, rais_secao = NULL
   d
 }
 
+# Mapa da tendência por município. Com uma lista de resultados (sensibilidade), cada forma de medir
+# o destino vira uma camada e o leitor troca no seletor do mapa.
 mapa_reforma_mun <- function(malha, d) {
-  m <- malha %>% mutate(id_municipio = as.character(id_municipio)) %>% left_join(d, by = "id_municipio")
-  m <- m[as.character(m$id_municipio) != "2605459", ]
+  lista <- if (is.data.frame(d)) list("Tendência" = d) else d
+  base <- malha %>% mutate(id_municipio = as.character(id_municipio)) %>% filter(id_municipio != "2605459")
   pal <- leaflet::colorFactor(unname(CLASSE_REFORMA_MUN), levels = names(CLASSE_REFORMA_MUN), na.color = "#F2F3F4")
-  v33 <- 100 * m$v2033
-  rot <- sprintf("<strong>%s</strong><br/>Tendência depois de 2033: %s<br/>Em 2033: %s%s%% frente à regra de hoje<br/>Hoje: R$ %s por habitante",
-                 m$municipio, ifelse(is.na(m$classe), "sem dados", tolower(m$classe)), ifelse(v33 >= 0, "+", ""),
-                 fmt_num(v33, 1), fmt_num(m$rpc_hoje, 0)) %>% lapply(htmltools::HTML)
-  bb <- as.numeric(sf::st_bbox(m))
-  leaflet::leaflet(m, options = leaflet::leafletOptions(zoomSnap = 0.25)) %>%
-    leaflet::fitBounds(bb[1], bb[2], bb[3], bb[4]) %>%
-    leaflet::addPolygons(fillColor = ~pal(classe), weight = 0.6, color = "white", fillOpacity = 0.9, label = rot,
-                         highlightOptions = leaflet::highlightOptions(weight = 2, color = "#2C3E50", bringToFront = TRUE)) %>%
-    leaflet::addLegend("bottomright", colors = unname(rev(CLASSE_REFORMA_MUN)), labels = rev(names(CLASSE_REFORMA_MUN)),
-                       title = "Tendência depois de 2033", opacity = 0.9)
+  bb <- as.numeric(sf::st_bbox(base))
+  mp <- leaflet::leaflet(options = leaflet::leafletOptions(zoomSnap = 0.25)) %>% leaflet::fitBounds(bb[1], bb[2], bb[3], bb[4])
+  for (g in names(lista)) {
+    m <- base %>% left_join(lista[[g]], by = "id_municipio")
+    v33 <- 100 * m$v2033
+    rot <- sprintf("<strong>%s</strong><br/>Tendência depois de 2033: %s<br/>Em 2033: %s%s%% frente à regra de hoje<br/>Hoje: R$ %s por habitante<br/><span style='color:#7F8C8D'>%s</span>",
+                   m$municipio, ifelse(is.na(m$classe), "sem dados", tolower(m$classe)), ifelse(v33 >= 0, "+", ""),
+                   fmt_num(v33, 1), fmt_num(m$rpc_hoje, 0), g) %>% lapply(htmltools::HTML)
+    mp <- mp %>% leaflet::addPolygons(data = m, group = g, fillColor = pal(m$classe), weight = 0.6, color = "white", fillOpacity = 0.9,
+                                      label = rot, highlightOptions = leaflet::highlightOptions(weight = 2, color = "#2C3E50", bringToFront = TRUE))
+  }
+  mp <- mp %>% leaflet::addLegend("bottomright", colors = unname(rev(CLASSE_REFORMA_MUN)), labels = rev(names(CLASSE_REFORMA_MUN)),
+                                  title = "Tendência depois de 2033", opacity = 0.9)
+  if (length(lista) > 1) mp <- mp %>% leaflet::addLayersControl(baseGroups = names(lista), position = "topright",
+                                                                options = leaflet::layersControlOptions(collapsed = FALSE))
+  mp
 }

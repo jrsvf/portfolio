@@ -31,7 +31,7 @@ Na nova regra, o tratamento não depende da atividade da empresa (a CNAE), e sim
 | 2033 | ICMS e ISS deixam de existir. Ficam CBS, IBS e Imposto Seletivo. |
 | 2029 em diante | A arrecadação do IBS migra aos poucos para o estado e o município de destino, numa transição de cerca de 50 anos. |
 
-<p class="fonte">Fonte: EC nº 132/2023 e LC nº 214/2025; <a href="https://www12.senado.leg.br/noticias/materias/2024/12/16/novos-tributos-comecam-a-ser-testados-em-2026-e-transicao-vai-ate-2033" target="_blank">Agência Senado, 16/12/2024</a>.</p>
+<p class="fonte">Fonte: EC nº 132/2023, LC nº 214/2025 e LC nº 227/2026, que criou o Comitê Gestor e regulou a repartição do IBS. Na LC 214, a LC nº 235/2026 (agosto) mudou só a tributação de combustíveis e o limite de exportação para comprar insumos com suspensão (art. 82); nada na repartição entre estados e municípios. Legislação conferida no Planalto em 14/12/2026; <a href="https://www12.senado.leg.br/noticias/materias/2024/12/16/novos-tributos-comecam-a-ser-testados-em-2026-e-transicao-vai-ate-2033" target="_blank">Agência Senado, 16/12/2024</a>.</p>
 
 ## Os regimes que mais pesam nas cadeias de Pernambuco
 
@@ -125,8 +125,10 @@ if (tem_mun) {
 }
 ```
 
+No mapa, o seletor no canto superior direito troca a forma de medir o destino do consumo; as cores mudam pouco, o que mostra que o resultado não depende de uma escolha só.
+
 ```{r}
-if (tem_mun) mapa_reforma_mun(malha, rm_mun)
+if (tem_mun) mapa_reforma_mun(malha, if (length(sens_mun)) sens_mun else rm_mun)
 ```
 
 ```{r}

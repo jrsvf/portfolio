@@ -84,10 +84,6 @@ if (!is.null(asc_c)) {
   fr <- c(fr, paste0("<b>Cooperativas e associações:</b> ", fmt_num(n_coop), " estabelecimentos de cooperativas e ", fmt_num(n_ass),
                      " associações ligadas à produção ativos no CNPJ; ver ", lk("#cooperativas", "Cooperativas e associações"), "."))
 }
-if (NROW(form_c)) {
-  nv <- form_c %>% filter(tipo == "Novo (ainda fora do Censo)")
-  if (nrow(nv)) fr <- c(fr, paste0("<b>Cursos novos ainda fora do Censo:</b> ", e_ou(paste0(nv$curso, " (", nv$municipio, ")")), ". Ver a página do município."))
-}
 if (length(fr)) lista_html(lapply(fr, htmltools::HTML))
 ```
 

@@ -506,7 +506,12 @@ if (nrow(ev) > 0) {
 pof_d <- tryCatch(ler_base("pof_cad", ""), error = function(e) NULL)
 pc <- if (!is.null(pof_d) && NROW(pof_d$cadeia)) pof_d$cadeia %>% filter(cadeia_id == CADEIA) else tibble()
 if (nrow(pc) == 1) {
-  pr  <- pof_d$renda %>% filter(cadeia_id == CADEIA) %>% mutate(p = 100 * part_demanda)
+  # faixas da POF em salários mínimos de janeiro de 2018 (R$ 954): R$ 1.908 = 2 SM, R$ 2.862 = 3 SM etc.
+  faixa_sm <- c("47558" = "Até 2 SM", "47559" = "Mais de 2 a 3 SM", "47560" = "Mais de 3 a 6 SM", "47561" = "Mais de 6 a 10 SM",
+                "47562" = "Mais de 10 a 15 SM", "47563" = "Mais de 15 a 25 SM", "47564" = "Mais de 25 SM")
+  pr  <- pof_d$renda %>% filter(cadeia_id == CADEIA) %>% mutate(p = 100 * part_demanda,
+           classe = dplyr::coalesce(unname(faixa_sm[as.character(classe_id)]), classe)) %>%
+    arrange(match(as.character(classe_id), names(faixa_sm)))
   pit <- pof_d$itens %>% filter(cadeia_id == CADEIA) %>% arrange(desc(despesa_mensal))
   htmltools::tagList(
     cartoes(list(
@@ -516,9 +521,9 @@ if (nrow(pc) == 1) {
       list(rotulo = "Peso no consumo das famílias", valor = fmt_pct(pc$part_consumo),
            nota = paste0(fmt_num(pc$indice_br, 2), "x o peso no Brasil · ", fmt_num(pc$indice_ne, 2), "x no Nordeste")))),
     htmltools::p(paste0("Itens da POF somados aqui: ", paste(pit$tipo, collapse = "; "), ".")),
-    if (nrow(pr)) htmltools::tagList(htmltools::h4("De onde vem o gasto, por renda mensal da família (% do total gasto pelas famílias de PE)"),
-      grafico_barras_h(pr, "classe", "p", cor = PALETA$principal, formato = ",.1f")),
-    rodape_fonte("POF 2017-2018 (IBGE), tabelas 6715, 6972 e 6977. Valores de janeiro de 2018, sem correção. É o gasto das famílias do estado com os produtos da cadeia, feitos aqui ou fora; não inclui as compras de empresas e do governo"))
+    if (nrow(pr)) htmltools::tagList(htmltools::h4("De onde vem o gasto, por renda mensal da família em salários mínimos (% do total gasto pelas famílias de PE)"),
+      grafico_barras_h(pr, "classe", "p", cor = PALETA$principal, formato = ",.1f", ordenar = FALSE)),
+    rodape_fonte("POF 2017-2018 (IBGE), tabelas 6715, 6972 e 6977. Valores de janeiro de 2018, sem correção; faixas de renda familiar em salários mínimos da época (R$ 954). É o gasto das famílias do estado com os produtos da cadeia, feitos aqui ou fora; não inclui as compras de empresas e do governo"))
 } else htmltools::p("A POF não tem um item de despesa das famílias que corresponda a esta cadeia: ela vende sobretudo para empresas, governo ou outros estados.")
 ```
 
